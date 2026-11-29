@@ -57,6 +57,29 @@
     say("err", text);
   }
 
+  // Where a signup came from (PlandAutomation #1845, pland-site #37): ?ref= and utm_* from the
+  // landing URL, kept for the visit only. Plain short slugs; anything else is dropped, never sent.
+  var SOURCE_KEYS = ["ref", "utm_source", "utm_medium", "utm_campaign"];
+  function cleanSlug(value) {
+    var v = String(value || "").trim().toLowerCase();
+    return /^[a-z0-9][a-z0-9_-]{0,39}$/.test(v) ? v : "";
+  }
+  function readSource() {
+    var out = {};
+    var params;
+    try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
+    var stored = {};
+    try { stored = JSON.parse(window.sessionStorage.getItem("pland-source") || "{}") || {}; } catch (e) { stored = {}; }
+    for (var i = 0; i < SOURCE_KEYS.length; i++) {
+      var key = SOURCE_KEYS[i];
+      var v = cleanSlug(params ? params.get(key) : "") || cleanSlug(stored[key]);
+      if (v) out[key] = v;
+    }
+    try { window.sessionStorage.setItem("pland-source", JSON.stringify(out)); } catch (e) { /* private mode */ }
+    return out;
+  }
+  var source = readSource();
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (sending) return;
@@ -92,12 +115,12 @@
     fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+      body: JSON.stringify(Object.assign({
         name: name,
         email: email,
         household: household,
         ios: ios
-      }),
+      }, source)),
       signal: controller.signal,
       credentials: "omit",
       mode: "cors",

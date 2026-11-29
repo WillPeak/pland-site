@@ -77,7 +77,11 @@ if (!waitlistJs.includes("fetch(")) {
   console.error("waitlist does not fetch");
   process.exit(1);
 }
-if (/XMLHttpRequest|gtag\(|mailto:/i.test(waitlistJs)) {
+if (!/SOURCE_KEYS = \["ref", "utm_source", "utm_medium", "utm_campaign"\]/.test(waitlistJs) || !/\^\[a-z0-9\]\[a-z0-9_-\]\{0,39\}\$/.test(waitlistJs)) {
+  console.error("waitlist.js does not carry a clean ref (pland-site #37)");
+  process.exit(1);
+}
+if (/XMLHttpRequest|gtag\(|mailto:|document\.cookie|localStorage/i.test(waitlistJs)) {
   console.error("unexpected call in waitlist.js");
   process.exit(1);
 }
@@ -154,9 +158,9 @@ async function assertFold(width, height) {
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (wide) fail("horizontal overflow at " + width);
   const h1 = await page.locator("h1").innerText();
-  if (h1 !== "Healthier, wealthier, happier.") fail("unexpected h1");
+  if (h1 !== "Autonomy needs an objective.") fail("unexpected h1");
   const hero = await page.locator(".hero-copy").innerText();
-  if (!hero.includes("You approve every plan with a tap.") || /runs itself/i.test(hero)) fail("hero line missing at " + width);
+  if (!hero.includes("Today you approve every plan with a tap.") || !hero.includes("Autonomy is earned, one job at a time.") || /runs itself/i.test(hero)) fail("hero line missing at " + width);
   if (/Hands-free is how it grows|available today|live now/i.test(hero)) fail("old hero line at " + width);
   const fonts = await page.evaluate(() => [...document.fonts].map((face) => face.family + " " + face.status));
   if (!fonts.some((face) => face.startsWith("Nunito Sans") && face.endsWith("loaded"))) fail("Nunito Sans did not load at " + width + " " + fonts.join(","));
@@ -194,6 +198,10 @@ async function expanded(width, name) {
     "the planned year",
     "how it decides",
     "over time, more runs itself as it earns your trust.",
+    "the model talks. the core decides.",
+    "the decider, not the doer",
+    "orders of magnitude cheaper to run",
+    "in our own household today; opening to beta families next",
   ]) {
     if (!visible.includes(needle)) fail("missing expanded copy: " + needle);
   }
