@@ -399,6 +399,7 @@ footer {
   .feature-row { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; }
   .feature-row.flip .feature-shot { order: -1; }
   .steps { grid-template-columns: repeat(2, 1fr); }
+  .thesis .steps { grid-template-columns: repeat(3, 1fr); }
   .vision .wrap { padding: 3rem 2.5rem; }
   .waitlist-grid { grid-template-columns: 1fr 1fr; align-items: start; gap: 3rem; }
 }
