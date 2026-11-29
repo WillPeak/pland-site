@@ -77,7 +77,11 @@ if (!waitlistJs.includes("fetch(")) {
   console.error("waitlist does not fetch");
   process.exit(1);
 }
-if (/XMLHttpRequest|gtag\(|mailto:/i.test(waitlistJs)) {
+if (!/SOURCE_KEYS = \["ref", "utm_source", "utm_medium", "utm_campaign"\]/.test(waitlistJs) || !/\^\[a-z0-9\]\[a-z0-9_-\]\{0,39\}\$/.test(waitlistJs)) {
+  console.error("waitlist.js does not carry a clean ref (pland-site #37)");
+  process.exit(1);
+}
+if (/XMLHttpRequest|gtag\(|mailto:|document\.cookie|localStorage/i.test(waitlistJs)) {
   console.error("unexpected call in waitlist.js");
   process.exit(1);
 }
