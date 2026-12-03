@@ -160,8 +160,8 @@ async function assertFold(width, height) {
   const h1 = await page.locator("h1").innerText();
   if (h1 !== "Healthier, wealthier, happier.") fail("unexpected h1");
   const hero = await page.locator(".hero-copy").innerText();
-  if (!hero.includes("You approve every plan with a tap.") || /runs itself/i.test(hero)) fail("hero line missing at " + width);
-  if (/Hands-free is how it grows|available today|live now/i.test(hero)) fail("old hero line at " + width);
+  if (!hero.includes("It is built to run the week on its own, and it gets better at it. You can step in any time.") || /runs itself/i.test(hero)) fail("hero line missing at " + width);
+  if (/Hands-free is how it grows|available today|live now|asks before it acts|You approve every plan with a tap/i.test(hero)) fail("old hero line at " + width);
   const fonts = await page.evaluate(() => [...document.fonts].map((face) => face.family + " " + face.status));
   if (!fonts.some((face) => face.startsWith("Nunito Sans") && face.endsWith("loaded"))) fail("Nunito Sans did not load at " + width + " " + fonts.join(","));
 }
