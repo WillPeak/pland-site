@@ -158,7 +158,7 @@ async function assertFold(width, height) {
   const wide = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
   if (wide) fail("horizontal overflow at " + width);
   const h1 = await page.locator("h1").innerText();
-  if (h1 !== "Healthier, wealthier, happier.") fail("unexpected h1");
+  if (h1 !== "Healthier, Wealthier, Happier.") fail("unexpected h1");
   const hero = await page.locator(".hero-copy").innerText();
   if (!hero.includes("It is built to run the week on its own, and it gets better at it. You can step in any time.") || /runs itself/i.test(hero)) fail("hero line missing at " + width);
   if (/Hands-free is how it grows|available today|live now|asks before it acts|You approve every plan with a tap/i.test(hero)) fail("old hero line at " + width);

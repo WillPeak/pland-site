@@ -138,6 +138,16 @@ class Tagline(unittest.TestCase):
             self.assertIn(TAGLINE, home.meta[key], key)
         self.assertNotIn("Healthier, wealthier, happier.", (ROOT / "index.html").read_text())
 
+    def test_browser_check_expects_the_homepage_h1(self):
+        # scripts/capture.mjs fails the run unless the live <h1> equals the string it expects.
+        import re
+
+        capture = (ROOT / "scripts" / "capture.mjs").read_text()
+        expected = re.findall(r'if \(h1 !== "([^"]*)"\) fail\("unexpected h1"\)', capture)
+        self.assertEqual(expected, [TAGLINE])
+        h1 = re.search(r"<h1>(.*?)</h1>", (ROOT / "index.html").read_text()).group(1)
+        self.assertEqual(h1, TAGLINE)
+
 
 if __name__ == "__main__":
     unittest.main()
