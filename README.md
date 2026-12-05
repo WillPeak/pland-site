@@ -53,3 +53,11 @@ These stay residual risks. Pages does not offer custom response headers, and the
 - `Cross-Origin-Opener-Policy`, `Cross-Origin-Resource-Policy`, and `Cross-Origin-Embedder-Policy`.
 
 Pages also sends `Access-Control-Allow-Origin: *` on the documents.
+
+## Icon and share card
+
+The site icon is the Pland logo, a three-colour dial around an orange P: `favicon.ico` (16, 32 and 48 px), `favicon-32.png`, `icon.svg`, `apple-touch-icon.png` (180 px) and `icon-512.png`. The homepage and the privacy page link them in `<head>`; the pages under `open/` and `plaid/` are protected, and browsers there fall back to `/favicon.ico`.
+
+`og.png` (1200×630) is the share card. `scripts/og.py` draws it: the logo mark beside the wordmark, the tagline "Healthier, Wealthier, Happier.", "Three dials: physical, mental, financial." and the three rings. It needs Pillow and static Nunito Sans TTFs in `OG_FONTS` (default `/tmp/fonts`), which can be instanced from `fonts/nunito-sans-latin.woff2` with fontTools.
+
+Tests: `python3 -m unittest discover tests` (standard library only).

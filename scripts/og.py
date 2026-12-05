@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """1200x630 Open Graph card. Colours from the site; Nunito Sans is the free stand-in for Avenir Next."""
 
+import os
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
 
 SCALE = 2
 W, H = 1200 * SCALE, 630 * SCALE
@@ -15,7 +20,8 @@ PHYSICAL = (0x33, 0xB3, 0x6B)
 MENTAL = (0x38, 0x73, 0xD6)
 FINANCIAL = (0xF5, 0xC7, 0x29)
 
-FONT = "/tmp/fonts"
+# Static Nunito Sans TTFs (Bold 700, Semi 600), e.g. instanced from fonts/nunito-sans-latin.woff2.
+FONT = os.environ.get("OG_FONTS", "/tmp/fonts")
 bold = ImageFont.truetype(f"{FONT}/NunitoSans-Bold.ttf", 78 * SCALE)
 bold_sm = ImageFont.truetype(f"{FONT}/NunitoSans-Bold.ttf", 34 * SCALE)
 semi = ImageFont.truetype(f"{FONT}/NunitoSans-Semi.ttf", 28 * SCALE)
@@ -30,16 +36,16 @@ for y in range(H):
         px[x, y] = colour
 
 draw = ImageDraw.Draw(img)
-draw.text((76 * SCALE, 78 * SCALE), "Pland", font=bold_sm, fill=ACCENT)
-draw.text((76 * SCALE, 168 * SCALE), "Healthier, wealthier,", font=bold, fill=TEXT)
-draw.text((76 * SCALE, 258 * SCALE), "happier.", font=bold, fill=TEXT)
-draw.text(
-    (76 * SCALE, 390 * SCALE),
-    "The whole household's week.\nThree dials: physical, mental, financial.",
-    font=semi,
-    fill=MUTED,
-    spacing=8 * SCALE,
-)
+# The logo mark (icon-512.png, the same file the site serves) beside the wordmark.
+MARK = 56 * SCALE
+mark = Image.open(ROOT / "icon-512.png").convert("RGB").resize((MARK, MARK), Image.Resampling.LANCZOS)
+mask = Image.new("L", (MARK, MARK), 0)
+ImageDraw.Draw(mask).rounded_rectangle([0, 0, MARK - 1, MARK - 1], radius=12 * SCALE, fill=255)
+img.paste(mark, (76 * SCALE, 70 * SCALE), mask)
+draw.text((148 * SCALE, 78 * SCALE), "Pland", font=bold_sm, fill=ACCENT)
+draw.text((76 * SCALE, 168 * SCALE), "Healthier, Wealthier,", font=bold, fill=TEXT)
+draw.text((76 * SCALE, 258 * SCALE), "Happier.", font=bold, fill=TEXT)
+draw.text((76 * SCALE, 390 * SCALE), "Three dials: physical, mental, financial.", font=semi, fill=MUTED)
 
 
 def dial(cx, cy, r, colour, sweep):
@@ -61,5 +67,5 @@ for cx, cy, colour, sweep, name in dials:
     draw.text((cx - tw / 2, cy + 58 * SCALE), name, font=label, fill=MUTED)
 
 img = img.resize((1200, 630), Image.Resampling.LANCZOS)
-img.save("/workspace/og.png", "PNG", optimize=True)
-print("wrote /workspace/og.png", img.size)
+img.save(ROOT / "og.png", "PNG", optimize=True)
+print("wrote", ROOT / "og.png", img.size)
