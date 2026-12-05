@@ -407,7 +407,7 @@ const metas = await page.evaluate(() => {
 console.log("meta", JSON.stringify(metas, null, 2));
 if (!metas.title.trim()) fail("empty title");
 if (metas.card !== "summary_large_image") fail("twitter card");
-if (!metas.ogImage.endsWith("/og.png")) fail("og image url");
+if (!metas.ogImage.endsWith("/og-v2.png")) fail("og image url");
 for (const value of [metas.description, metas.ogDescription, metas.twitterDescription]) {
   if (/sleep, money, and time/i.test(value)) fail("old description still present");
 }

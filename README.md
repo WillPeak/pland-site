@@ -58,6 +58,8 @@ Pages also sends `Access-Control-Allow-Origin: *` on the documents.
 
 The site icon is the Pland logo, a three-colour dial around an orange P: `favicon.ico` (16, 32 and 48 px), `favicon-32.png`, `icon.svg`, `apple-touch-icon.png` (180 px) and `icon-512.png`. The homepage and the privacy page link them in `<head>`; the pages under `open/` and `plaid/` are protected, and browsers there fall back to `/favicon.ico`.
 
-`og.png` (1200×630) is the share card. `scripts/og.py` draws it: the logo mark beside the wordmark, the tagline "Healthier, Wealthier, Happier.", "Three dials: physical, mental, financial." and the three rings. It needs Pillow and static Nunito Sans TTFs in `OG_FONTS` (default `/tmp/fonts`), which can be instanced from `fonts/nunito-sans-latin.woff2` with fontTools.
+`og-v2.png` (1200×630) is the share card, the same design as the approved Pland profile banner on X: the logo and "Pland", "Healthier. Wealthier. Happier.", the app's three dial rings, and "Your financial, physical and mental health, planned every week." It is a fixed image, not drawn by a script; `tests/test_share_card_v2.py` pins its sha256. The homepage's `og:image` and `twitter:image` point at it. It has a new filename because X caches link cards by image URL, so a new card needs a new URL.
+
+`og.png` is the earlier card, kept because old links and the protected pages under `open/` still reference it. `scripts/og.py` draws it: the logo mark beside the wordmark, the tagline "Healthier, Wealthier, Happier.", "Three dials: physical, mental, financial." and the three rings. It needs Pillow and static Nunito Sans TTFs in `OG_FONTS` (default `/tmp/fonts`), which can be instanced from `fonts/nunito-sans-latin.woff2` with fontTools.
 
 Tests: `python3 -m unittest discover tests` (standard library only).
