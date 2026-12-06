@@ -12,7 +12,7 @@ from pathlib import Path
 from test_icon_and_share_card import parse
 
 ROOT = Path(__file__).resolve().parent.parent
-PUBLIC_PAGES = ["index.html", "privacy/index.html"]
+PUBLIC_PAGES = ["index.html", "privacy/index.html", "why/index.html"]
 X_URL = "https://x.com/Planddotai"
 SITEMAP_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
@@ -52,7 +52,7 @@ class CrawlFiles(unittest.TestCase):
         root = ET.parse(ROOT / "sitemap.xml").getroot()
         self.assertEqual(root.tag, SITEMAP_NS + "urlset")
         locs = [u.findtext(SITEMAP_NS + "loc") for u in root]
-        self.assertEqual(locs, ["https://pland.ai/", "https://pland.ai/privacy/"])
+        self.assertEqual(locs, ["https://pland.ai/", "https://pland.ai/privacy/", "https://pland.ai/why/"])
         for u in root:
             self.assertRegex(u.findtext(SITEMAP_NS + "lastmod"), r"^\d{4}-\d{2}-\d{2}$")
 

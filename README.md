@@ -54,11 +54,15 @@ These stay residual risks. Pages does not offer custom response headers, and the
 
 Pages also sends `Access-Control-Allow-Origin: *` on the documents.
 
+## Why essay
+
+[`/why/`](why/index.html) is the essay "Autonomy needs a compass", signed Pland, in the privacy page's `.prose` style. The homepage's Why Pland section links to it. Neither it nor any other page carries a founder name, byline, personal link or employer; `tests/why_essay.test.mjs` checks that. Every fact in it is one the homepage already states.
+
 ## X account and crawlers
 
-The homepage and the privacy page carry `twitter:site` = `@Planddotai`, so shares of pland.ai credit the product account, and their footer links to https://x.com/Planddotai. Only the product account is linked: no personal X, founder name or LinkedIn, and no `twitter:creator`.
+The homepage, the privacy page and `/why/` carry `twitter:site` = `@Planddotai`, so shares of pland.ai credit the product account, and their footer links to https://x.com/Planddotai. Only the product account is linked: no personal X, founder name or LinkedIn, and no `twitter:creator`.
 
-`robots.txt` allows every crawler and names `https://pland.ai/sitemap.xml`. The sitemap lists `/` and `/privacy/`; add a page there when it is published, and update its `lastmod` when the page changes. `open/` and `plaid/` pages are not listed.
+`robots.txt` allows every crawler and names `https://pland.ai/sitemap.xml`. The sitemap lists `/`, `/privacy/` and `/why/`; add a page there when it is published, and update its `lastmod` when the page changes. `open/` and `plaid/` pages are not listed.
 
 ## Icon and share card
 
