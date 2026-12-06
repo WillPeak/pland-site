@@ -23,20 +23,13 @@ class ShareCardV2(unittest.TestCase):
         self.assertEqual(hashlib.sha256(data).hexdigest(), CARD_SHA256)
         self.assertEqual(struct.unpack(">II", data[16:24]), (1200, 630))
 
-    def test_homepage_points_og_and_twitter_image_at_the_new_card(self):
-        meta = parse("index.html").meta
-        self.assertEqual(meta["og:image"], CARD_URL)
-        self.assertEqual(meta["twitter:image"], CARD_URL)
-        self.assertEqual(meta["og:image:width"], "1200")
-        self.assertEqual(meta["og:image:height"], "630")
-        self.assertEqual(meta["og:image:alt"], "Pland. Healthier, Wealthier, Happier.")
+    def test_card_stays_for_links_already_shared(self):
+        # The protected pages under open/ still point at og-v2.png; #53 moved the
+        # homepage to og-v3.png (tests/test_share_card_v3.py).
+        self.assertIn(CARD_URL, (ROOT / "open" / "home" / "index.html").read_text())
 
     def test_old_card_stays_for_old_links(self):
         self.assertTrue((ROOT / "og.png").is_file())
-
-    def test_browser_check_expects_the_new_card(self):
-        capture = (ROOT / "scripts" / "capture.mjs").read_text()
-        self.assertIn('ogImage.endsWith("/og-v2.png")', capture)
 
 
 if __name__ == "__main__":
