@@ -68,4 +68,4 @@ The site icon is the Pland logo, a three-colour dial around an orange P: `favico
 
 `og.png` is the earlier card, kept because old links and the protected pages under `open/` still reference it. `scripts/og.py` draws it: the logo mark beside the wordmark, the tagline "Healthier, Wealthier, Happier.", "Three dials: physical, mental, financial." and the three rings. It needs Pillow and static Nunito Sans TTFs in `OG_FONTS` (default `/tmp/fonts`), which can be instanced from `fonts/nunito-sans-latin.woff2` with fontTools.
 
-Tests: `python3 -m unittest discover tests` (standard library only).
+Tests: `python3 -m unittest discover tests` (standard library only) and `node --test tests/*.test.mjs`. The gate needs a Node test that fails without the change for anything that is not page copy, styles or images, `sitemap.xml` included.
