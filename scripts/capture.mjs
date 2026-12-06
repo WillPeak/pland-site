@@ -180,7 +180,7 @@ async function expanded(width, name) {
   const text = await page.locator("main").innerText();
   const visible = text.toLowerCase();
   for (const needle of [
-    "through your own errand service, which pland helps you set up when you join",
+    "through your own errand agent, which pland helps you set up when you join",
     "practice sized to each child",
     "it started on a saturday morning with no plan",
     "spending insights that act on something",
