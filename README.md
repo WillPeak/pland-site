@@ -54,6 +54,12 @@ These stay residual risks. Pages does not offer custom response headers, and the
 
 Pages also sends `Access-Control-Allow-Origin: *` on the documents.
 
+## X account and crawlers
+
+The homepage and the privacy page carry `twitter:site` = `@Planddotai`, so shares of pland.ai credit the product account, and their footer links to https://x.com/Planddotai. Only the product account is linked: no personal X, founder name or LinkedIn, and no `twitter:creator`.
+
+`robots.txt` allows every crawler and names `https://pland.ai/sitemap.xml`. The sitemap lists `/` and `/privacy/`; add a page there when it is published, and update its `lastmod` when the page changes. `open/` and `plaid/` pages are not listed.
+
 ## Icon and share card
 
 The site icon is the Pland logo, a three-colour dial around an orange P: `favicon.ico` (16, 32 and 48 px), `favicon-32.png`, `icon.svg`, `apple-touch-icon.png` (180 px) and `icon-512.png`. The homepage and the privacy page link them in `<head>`; the pages under `open/` and `plaid/` are protected, and browsers there fall back to `/favicon.ico`.
