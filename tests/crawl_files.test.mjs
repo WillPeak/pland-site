@@ -8,7 +8,7 @@ import { join, dirname } from "node:path";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => readFileSync(join(ROOT, rel), "utf8");
-const PUBLIC_PAGES = ["index.html", "privacy/index.html"];
+const PUBLIC_PAGES = ["index.html", "privacy/index.html", "why/index.html"];
 
 test("sitemap.xml lists each public page once, with a lastmod date", () => {
   const xml = read("sitemap.xml");
@@ -16,7 +16,7 @@ test("sitemap.xml lists each public page once, with a lastmod date", () => {
   assert.match(xml, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   const locs = urls.map((u) => (u.match(/<loc>([^<]*)<\/loc>/) || [])[1]);
-  assert.deepEqual(locs, ["https://pland.ai/", "https://pland.ai/privacy/"]);
+  assert.deepEqual(locs, ["https://pland.ai/", "https://pland.ai/privacy/", "https://pland.ai/why/"]);
   for (const u of urls) assert.match(u, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
 });
 
