@@ -16,7 +16,7 @@ A text from Pland about one page ends with that page's link, `https://pland.ai/o
 
 ## Waitlist
 
-The form posts JSON to `https://api.pland.ai/waitlist` with `name`, `email`, `household`, and `ios`. A saved signup returns `{"ok":true}`. The button stays disabled while that request is in flight. Empty fields and a badly shaped email are checked in the page before anything is sent. Success and failure stay under the form. The homepage follows `prefers-color-scheme`: dark by default, with a light scheme when the device asks for one. Failure copy is a sentence, including a pointer to hello@pland.ai. The address is also linked under the form. Raw error codes from the API are not shown.
+The form posts JSON to `https://api.pland.ai/waitlist` with `name`, `email`, `household`, and `ios`. The "iPhones at home?" answers submit `yes-all` (Yes, all iPhones), `yes-some` (Some iPhones) or `no` (No iPhones); each starts with `yes` or `no` because the waitlist reads them that way to order invites, and `tests/waitlist_ios.test.mjs` checks it. A saved signup returns `{"ok":true}`. The button stays disabled while that request is in flight. Empty fields and a badly shaped email are checked in the page before anything is sent. Success and failure stay under the form. The homepage follows `prefers-color-scheme`: dark by default, with a light scheme when the device asks for one. Failure copy is a sentence, including a pointer to hello@pland.ai. The address is also linked under the form. Raw error codes from the API are not shown.
 
 ## Privacy
 
