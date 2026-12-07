@@ -41,3 +41,19 @@ test("#ios choices are the three agreed answers", () => {
   ]);
   assert.doesNotMatch(home, /Mostly iOS|No \/ mixed/);
 });
+
+// The browser check (scripts/capture.mjs) fills in and submits the real form;
+// every #ios answer it picks or expects in the payload must be a live option value.
+test("scripts/capture.mjs selects and expects only current #ios values", () => {
+  const capture = readFileSync(join(ROOT, "scripts/capture.mjs"), "utf8");
+  const values = new Set(iosOptions().slice(1).map((o) => o.value));
+  const picked = [...capture.matchAll(/selectOption\("#ios",\s*"([^"]*)"\)/g)].map((m) => m[1]);
+  const expected = [...capture.matchAll(/\.ios !== "([^"]*)"/g)].map((m) => m[1]);
+  assert.ok(picked.length >= 4, "capture.mjs picks an #ios answer");
+  assert.ok(expected.length >= 2, "capture.mjs checks the posted ios value");
+  for (const v of [...picked, ...expected]) {
+    assert.ok(values.has(v), `capture.mjs uses "${v}", not an #ios option value`);
+  }
+  assert.deepEqual(expected, ["yes-some", "yes-all"]);
+  assert.doesNotMatch(capture, /Mostly iOS|No \/ mixed|Yes — we use iPhones/);
+});

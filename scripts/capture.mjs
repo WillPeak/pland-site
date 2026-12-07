@@ -278,7 +278,7 @@ async function fillWaitlist() {
   await page.fill("#name", "Sample Household");
   await page.fill("#email", "sample.household@example.com");
   await page.selectOption("#household", "2 adults");
-  await page.selectOption("#ios", "Mostly iOS");
+  await page.selectOption("#ios", "yes-some");
 }
 
 async function formShot(name) {
@@ -305,7 +305,7 @@ if (await page.locator("#waitlist-submit").isDisabled()) fail("button stayed dis
 await page.fill("#name", "Sample Household");
 await page.fill("#email", "not-an-email");
 await page.selectOption("#household", "2 adults");
-await page.selectOption("#ios", "Yes — we use iPhones");
+await page.selectOption("#ios", "yes-all");
 const beforeBad = waitlistCalls.length;
 await page.click("#waitlist-submit");
 await page.waitForSelector("#waitlist-status.err");
@@ -340,7 +340,7 @@ if (keys !== "email,household,ios,name") fail("payload keys " + keys);
 if (payload.name !== "Sample Household") fail("payload name");
 if (payload.email !== "sample.household@example.com") fail("payload email");
 if (payload.household !== "2 adults") fail("payload household");
-if (payload.ios !== "Mostly iOS") fail("payload ios");
+if (payload.ios !== "yes-some") fail("payload ios");
 const contentType = posted.headers["content-type"] || "";
 if (!contentType.includes("application/json")) fail("content-type " + contentType);
 await formShot("waitlist-success-1440.png");
@@ -376,19 +376,19 @@ await settle();
 await page.fill("#name", "Sample Household");
 await page.fill("#email", "not-an-email");
 await page.selectOption("#household", "2 adults + kids");
-await page.selectOption("#ios", "No / mixed");
+await page.selectOption("#ios", "no");
 await page.click("#waitlist-submit");
 await page.waitForSelector("#waitlist-status.err");
 await formShot("waitlist-error-390.png");
 await page.fill("#name", "Sample Household");
 await page.fill("#email", "sample.household@example.com");
 await page.selectOption("#household", "2 adults + kids");
-await page.selectOption("#ios", "Yes — we use iPhones");
+await page.selectOption("#ios", "yes-all");
 await page.click("#waitlist-submit");
 await page.waitForSelector("#waitlist-status.ok");
 const mobilePayload = JSON.parse(waitlistCalls[waitlistCalls.length - 1].body);
 if (mobilePayload.household !== "2 adults + kids") fail("mobile household");
-if (mobilePayload.ios !== "Yes — we use iPhones") fail("mobile ios " + mobilePayload.ios);
+if (mobilePayload.ios !== "yes-all") fail("mobile ios " + mobilePayload.ios);
 await formShot("waitlist-success-390.png");
 
 const metas = await page.evaluate(() => {
