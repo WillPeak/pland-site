@@ -54,6 +54,10 @@ These stay residual risks. Pages does not offer custom response headers, and the
 
 Pages also sends `Access-Control-Allow-Origin: *` on the documents.
 
+## Positioning
+
+The site presents Pland as a personal agent, not a household or family planner (#62). The hero, the meta, og and twitter descriptions and `/why/` lead with the three dials, closed loops (measure the dials, plan the week, read them again) and one goal aligned with whole health. Household features stay as features, such as kids' practice and Pland Bank. `tests/personal_agent_framing.test.mjs` checks that the old household leads are gone.
+
 ## Why essay
 
 [`/why/`](why/index.html) is the essay "Autonomy needs a compass", signed Pland, in the privacy page's `.prose` style. The homepage's Why Pland section links to it. Neither it nor any other page carries a founder name, byline, personal link or employer; `tests/why_essay.test.mjs` checks that. Every fact in it is one the homepage already states.
