@@ -18,6 +18,8 @@ A text from Pland about one page ends with that page's link, `https://pland.ai/o
 
 The form posts JSON to `https://api.pland.ai/waitlist` with `name`, `email`, `household`, and `ios`. The "iPhones at home?" answers submit `yes-all` (Yes, all iPhones), `yes-some` (Some iPhones) or `no` (No iPhones); each starts with `yes` or `no` because the waitlist reads them that way to order invites, and `tests/waitlist_ios.test.mjs` checks it. A saved signup returns `{"ok":true}`. The button stays disabled while that request is in flight. Empty fields and a badly shaped email are checked in the page before anything is sent. Success and failure stay under the form. The homepage follows `prefers-color-scheme`: dark by default, with a light scheme when the device asks for one. Failure copy is a sentence, including a pointer to hello@pland.ai. The address is also linked under the form. Raw error codes from the API are not shown.
 
+The first focus or input in the email field sends one `OPTIONS https://api.pland.ai/waitlist` per page load (#64). The Lambda builds its repository before it routes and answers OPTIONS with 204, so the request starts a cold container while the visitor types, stores no row and uses no rate slot. It is fire-and-forget: its result and errors are ignored, and it is never a POST. `tests/waitlist_warm.test.mjs` checks it.
+
 ## Privacy
 
 [`/privacy/`](privacy/index.html). The publisher is Pland. Contact hello@pland.ai.
