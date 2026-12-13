@@ -80,6 +80,23 @@
   }
   var source = readSource();
 
+  // Warm the API while the visitor types (#64): one OPTIONS per page load on the first focus or
+  // input in the email field. OPTIONS starts the Lambda but stores no row and uses no rate slot;
+  // never warm with a POST. Fire-and-forget: its result and errors are ignored.
+  var warmed = false;
+  function warm() {
+    if (warmed) return;
+    warmed = true;
+    try {
+      fetch(ENDPOINT, { method: "OPTIONS", mode: "cors", credentials: "omit", cache: "no-store" })
+        .catch(function () {});
+    } catch (e) { /* never block the form */ }
+  }
+  if (form.email && form.email.addEventListener) {
+    form.email.addEventListener("focus", warm);
+    form.email.addEventListener("input", warm);
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (sending) return;
