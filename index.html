@@ -3,2113 +3,274 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pland — Healthier, wealthier, happier.</title>
-  <meta name="description" content="Pland automatically plans your family’s week so you sleep better, spend smarter, and spend more time together. Household iOS beta." />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#F3EEE6" media="(prefers-color-scheme: light)" />
-  <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta property="og:title" content="Pland — Healthier, wealthier, happier." />
-  <meta property="og:description" content="Pland automatically plans your family’s week so you sleep better, spend smarter, and spend more time together. Household iOS beta." />
+  <title>Pland's mission is to make everyone healthier, wealthier, and happier.</title>
+  <meta name="description" content="Pland's mission is to make everyone healthier, wealthier, and happier. Pland is a personal agent that plans your week against physical, mental and financial health, then reads those dials again to see what moved. It is built to run the week on its own. Not a calendar, not a budget app, not a chatbot." />
+  <meta property="og:title" content="Pland. Healthier, Wealthier, Happier." />
+  <meta property="og:description" content="Pland's mission is to make everyone healthier, wealthier, and happier. Pland is a personal agent that plans your week against physical, mental and financial health, then reads those dials again to see what moved. It is built to run the week on its own. Not a calendar, not a budget app, not a chatbot." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pland.ai/" />
   <meta property="og:site_name" content="Pland" />
-  <meta property="og:image" content="https://pland.ai/assets/og-card.png" />
+  <meta property="og:image" content="https://pland.ai/og-v3.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Pland — Healthier, wealthier, happier." />
+  <meta property="og:image:alt" content="Pland. Healthier, Wealthier, Happier. An agent for your week, steered by financial, physical and mental health." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pland — Healthier, wealthier, happier." />
-  <meta name="twitter:description" content="Pland automatically plans your family’s week so you sleep better, spend smarter, and spend more time together. Household iOS beta." />
-  <meta name="twitter:image" content="https://pland.ai/assets/og-card.png" />
-  <style>
-    :root {
-      --bg: #000000;
-      --bg-elevated: #121212;
-      --bg-card: #1c1c1e;
-      --border: #2c2c2c;
-      --text: #ffffff;
-      --muted: #a1a1a6;
-      --brand: #F26E1F;
-      --brand-hover: #FF8133;
-      --on-brand: #1A0A00;
-      --accent: #F26E1F;
-      --accent-hover: #FF8133;
-      --gold: #F26E1F;
-      --gold-bright: #F26E1F;
-      --date-red: #E5485D;
-      --dial-green: #34c759;
-      --dial-red: #ff453a;
-      --blue: #007aff;
-      --green: #34c759;
-      --orange: #ff9f0a;
-      --purple: #bf5af2;
-      --radius: 14px;
-      --max: 880px;
-      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-      --header-bg: rgba(0, 0, 0, 0.88);
-      color-scheme: dark;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      font-size: 17px;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 0;
-      position: sticky;
-      top: 0;
-      background: var(--header-bg);
-      backdrop-filter: blur(10px);
-      z-index: 20;
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 1.25rem;
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      font-weight: 750;
-      font-size: 1.35rem;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .logo:hover { text-decoration: none; }
-    .logo-mark {
-      width: 1.7rem;
-      height: 1.7rem;
-      display: block;
-      flex-shrink: 0;
-      border-radius: 0.38rem;
-      background: #fff;
-      object-fit: cover;
-    }
-    .nav-links { display: none; gap: 1.25rem; align-items: center; }
-    @media (min-width: 720px) { .nav-links { display: flex; } }
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.92rem;
-      font-weight: 550;
-      text-decoration: none;
-    }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta, .btn-primary {
-      display: inline-block;
-      background: var(--brand);
-      color: var(--on-brand);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.65rem 1.1rem;
-      border-radius: 999px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-    .nav-cta:hover, .btn-primary:hover {
-      background: var(--brand-hover);
-      text-decoration: none;
-    }
-    .btn-secondary {
-      display: inline-block;
-      border: 1px solid rgba(255,255,255,0.35);
-      color: var(--text);
-      font-weight: 600;
-      padding: 0.65rem 1.1rem;
-      border-radius: 999px;
-      text-decoration: none;
-      background: transparent;
-      font-size: 0.95rem;
-    }
-    .btn-secondary:hover { background: rgba(255,255,255,0.06); text-decoration: none; }
-    .btn-disabled {
-      display: inline-block;
-      background: #3a3a3c;
-      color: #8e8e93;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.7rem 1.15rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      cursor: not-allowed;
-      width: 100%;
-      text-align: center;
-    }
-    section { padding: 4rem 0; }
-    section + section { border-top: 1px solid var(--border); }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.9rem;
-    }
-    h1 {
-      font-size: clamp(2rem, 5.5vw, 3.05rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      margin-bottom: 1.1rem;
-      font-weight: 780;
-    }
-    h2 {
-      font-size: clamp(1.45rem, 3.5vw, 2rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.85rem;
-      font-weight: 740;
-    }
-    h3 { font-size: 1.08rem; margin-bottom: 0.4rem; font-weight: 680; }
-    .lead {
-      font-size: 1.12rem;
-      color: var(--muted);
-      margin-bottom: 1.6rem;
-      max-width: 40em;
-    }
-    @media (max-width: 600px) {
-      .lead { font-size: 1.02rem; }
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      align-items: center;
-    }
-    .fine {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 0.9rem;
-    }
-    .grid { display: grid; gap: 1rem; }
-    @media (min-width: 700px) {
-      .grid.three { grid-template-columns: repeat(3, 1fr); }
-      .grid.two { grid-template-columns: 1fr 1fr; }
-    }
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.3rem 1.35rem;
-    }
-    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
-    .card ul { margin: 0.55rem 0 0 1.05rem; }
-    .card li { margin-bottom: 0.3rem; }
-    .card .out {
-      display: block;
-      margin-top: 0.65rem;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 550;
-    }
-    .scene {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 1.4rem 1.5rem;
-      margin-top: 1.5rem;
-    }
-    .scene .when {
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.55rem;
-    }
-    .scene h3 { margin-bottom: 0.65rem; }
-    .scene p { color: var(--muted); margin-bottom: 0.75rem; }
-    .scene p:last-child { margin-bottom: 0; }
-    .scene .after {
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      color: var(--text);
-    }
-    .scene-caption {
-      margin-top: 1rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-      font-style: italic;
-    }
-    .pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-    .pill {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.4rem 0.75rem;
-      border-radius: 999px;
-    }
-    .proof-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 1rem;
-    }
-    .proof-chip {
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.38rem 0.7rem;
-      border-radius: 999px;
-    }
-    .honest-line {
-      margin-top: 1.1rem;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-    .vs {
-      display: grid;
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-    @media (min-width: 700px) { .vs { grid-template-columns: 1fr 1fr; } }
-    .vs .live { border-color: rgba(52,199,89,0.35); }
-    .vs .next { border-color: rgba(0,122,255,0.35); }
-    .tag {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-    .tag.green { color: var(--green); }
-    .tag.blue { color: var(--blue); }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    .contrast {
-      margin-top: 1.25rem;
-      padding: 1rem 1.15rem;
-      background: var(--bg-elevated);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Hero + Saturday mock layouts */
-    .hero-layout {
-      display: grid;
-      gap: 1.75rem;
-      margin-top: 1.75rem;
-      align-items: start;
-    }
-    @media (min-width: 780px) {
-      .hero-layout {
-        grid-template-columns: 1fr minmax(260px, 300px);
-        gap: 2rem;
-      }
-    }
-    .saturday-layout {
-      display: grid;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-      align-items: start;
-    }
-    @media (min-width: 780px) {
-      .saturday-layout {
-        grid-template-columns: 1fr minmax(300px, 360px);
-        gap: 1.75rem;
-      }
-    }
-    .mock.cal-mock {
-      max-width: 360px;
-    }
-    .phone.cal {
-      max-width: 340px;
-    }
-
-    .mock {
-      background: linear-gradient(165deg, #1a1a1e 0%, #0e0e10 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 0.75rem;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
-      max-width: 300px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    .mock-label {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 0.55rem;
-      text-align: center;
-    }
-    .mock-note {
-      margin-top: 0.55rem;
-      font-size: 0.72rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.4;
-    }
-
-    /* Phone chrome */
-    .phone {
-      background: #000;
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 28px;
-      overflow: hidden;
-      position: relative;
-      width: 100%;
-      max-width: 280px;
-      margin: 0 auto;
-      aspect-ratio: 9 / 19.2;
-      display: flex;
-      flex-direction: column;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.04);
-    }
-    .phone-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.55rem 1rem 0.2rem;
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .phone-status .island {
-      width: 52px;
-      height: 12px;
-      background: #1a1a1a;
-      border-radius: 999px;
-    }
-    .phone-status .sys {
-      display: flex;
-      gap: 3px;
-      align-items: center;
-      opacity: 0.9;
-    }
-    .phone-status .sys i {
-      display: block;
-      width: 10px;
-      height: 6px;
-      border: 1px solid #fff;
-      border-radius: 1px;
-      position: relative;
-    }
-    .phone-status .sys i::after {
-      content: "";
-      position: absolute;
-      right: -3px;
-      top: 1px;
-      width: 1.5px;
-      height: 3px;
-      background: #fff;
-      border-radius: 0 1px 1px 0;
-    }
-    .phone-body {
-      flex: 1;
-      overflow: hidden;
-      position: relative;
-      padding: 0 0.55rem 3.4rem;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
-
-    /* Home header */
-    .home-top {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0.35rem;
-      align-items: start;
-      padding: 0.15rem 0.15rem 0.35rem;
-    }
-    .home-brand {
-      font-size: 1.05rem;
-      font-weight: 780;
-      color: var(--gold);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-    }
-    .home-greet {
-      font-size: 0.78rem;
-      font-weight: 650;
-      color: #fff;
-      margin-top: 0.35rem;
-      line-height: 1.25;
-    }
-    .home-date {
-      font-size: 0.58rem;
-      font-weight: 600;
-      color: #8e8e93;
-      margin-top: 0.2rem;
-    }
-
-    /* Dial triangle cluster */
-    .dials {
-      width: 96px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      justify-items: center;
-      gap: 4px 4px;
-      padding-top: 0.15rem;
-    }
-    .dials .dial-wrap:first-child {
-      grid-column: 1 / -1;
-    }
-    .dial {
-      position: relative;
-      width: 38px;
-      height: 38px;
-    }
-    .dial-ring {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-    .dial-ring::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: conic-gradient(var(--ring) calc(var(--p) * 1%), #2a2a2c 0);
-      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
-      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
-    }
-    .dial-num {
-      position: relative;
-      z-index: 1;
-      font-size: 0.62rem;
-      font-weight: 780;
-      color: #fff;
-      line-height: 1;
-    }
-    .dial-trend {
-      position: absolute;
-      bottom: -1px;
-      right: -1px;
-      font-size: 0.42rem;
-      font-weight: 800;
-      line-height: 1;
-      z-index: 2;
-    }
-    .dial-trend.down { color: var(--dial-red); }
-    .dial-trend.side { color: var(--dial-green); }
-    .dial.mental { --ring: var(--dial-green); --p: 72; }
-    .dial.physical { --ring: #ff6b4a; --p: 58; }
-    .dial.financial { --ring: var(--dial-green); --p: 91; }
-    .dial-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1px;
-    }
-    .dial-wrap .dial { flex-shrink: 0; }
-    .dial-label {
-      font-size: 0.36rem;
-      font-weight: 700;
-      color: #8e8e93;
-      text-align: center;
-      letter-spacing: -0.01em;
-      line-height: 1.1;
-      white-space: nowrap;
-    }
-
-    .meal-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-      padding: 0.35rem 0.25rem 0.55rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      margin-bottom: 0.45rem;
-    }
-    .meal-row .meal-title {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .meal-row .meal-stats {
-      font-size: 0.5rem;
-      color: #8e8e93;
-      margin-top: 0.1rem;
-    }
-    .meal-row .meal-open {
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: var(--blue);
-      flex-shrink: 0;
-    }
-
-    .sched {
-      display: flex;
-      flex-direction: column;
-      gap: 0.32rem;
-      overflow-y: auto;
-      flex: 1;
-      min-height: 0;
-      scrollbar-width: thin;
-    }
-    .sched-card {
-      background: #1c1c1e;
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 14px;
-      padding: 0.4rem 0.55rem;
-    }
-    .sched-top {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.35rem;
-      align-items: flex-start;
-    }
-    .sched-title {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-    }
-    .sched-time {
-      font-size: 0.5rem;
-      font-weight: 650;
-      color: #8e8e93;
-      text-align: right;
-      line-height: 1.25;
-      flex-shrink: 0;
-    }
-    .sched-loc {
-      font-size: 0.48rem;
-      color: #636366;
-      margin-top: 0.12rem;
-    }
-    .attendees {
-      display: flex;
-      gap: 3px;
-      margin-top: 0.35rem;
-    }
-    .attendees span {
-      display: block;
-      width: 14px;
-      height: 4px;
-      border-radius: 999px;
-    }
-    .attendees .a-blue { background: #007aff; }
-    .attendees .a-green { background: #34c759; }
-    .attendees .a-purple { background: #bf5af2; }
-    .attendees .a-amber { background: #ff9f0a; }
-    .sched-hint {
-      font-size: 0.42rem;
-      color: #636366;
-      padding: 0 0.15rem 0.2rem;
-      line-height: 1.25;
-    }
-    .form-card .btn-primary {
-      width: 100%;
-      text-align: center;
-      font-size: 0.95rem;
-      padding: 0.7rem 1.15rem;
-    }
-
-    /* Floating tab bar — dark slate pill, matching the app */
-    .tabbar {
-      position: absolute;
-      left: 50%;
-      bottom: 0.55rem;
-      transform: translateX(-50%);
-      width: calc(100% - 1.1rem);
-      max-width: 250px;
-      height: 36px;
-      background: #1c1c1e;
-      border-radius: 999px;
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      padding: 0 0.25rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
-      z-index: 5;
-    }
-    .tab {
-      width: 26px;
-      height: 26px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #8e8e93;
-      border-radius: 8px;
-    }
-    .tab.active {
-      background: #fff;
-      color: #000;
-      box-shadow: none;
-    }
-    .tab svg { width: 14px; height: 14px; display: block; }
-
-    /* Calendar phone (dark chrome, match Home) */
-    .phone.cal {
-      background: #000;
-      color: #fff;
-    }
-    .phone.cal .phone-status { color: #fff; }
-    .phone.cal .phone-status .island { background: #1a1a1a; }
-    .phone.cal .phone-status .sys i { border-color: #fff; }
-    .phone.cal .phone-status .sys i::after { background: #fff; }
-    .cal-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.1rem 0.1rem 0.35rem;
-    }
-    .cal-brand {
-      font-size: 1rem;
-      font-weight: 780;
-      color: var(--brand);
-    }
-    .cal-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-    .cal-icon {
-      width: 16px;
-      height: 16px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cal-icon svg { width: 14px; height: 14px; }
-    .cal-btn {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--brand);
-      color: var(--on-brand);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.7rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .cal-btn.spark { font-size: 0.55rem; }
-    .cal-month {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 0.15rem;
-      font-size: 0.72rem;
-      font-weight: 750;
-      color: #fff;
-    }
-    .date-strip {
-      display: flex;
-      gap: 0.15rem;
-      justify-content: space-between;
-      padding: 0.4rem 0.05rem 0.25rem;
-      overflow: hidden;
-    }
-    .date-cell {
-      flex: 1;
-      text-align: center;
-      min-width: 0;
-    }
-    .date-cell .dow {
-      font-size: 0.4rem;
-      font-weight: 700;
-      color: #8e8e93;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-    .date-cell .dom {
-      margin: 0.18rem auto 0;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: #fff;
-    }
-    .date-cell.sel .dow { color: var(--date-red); }
-    .date-cell.sel .dom {
-      background: var(--date-red);
-      color: #fff;
-    }
-    .cal-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.42rem;
-      color: #8e8e93;
-      padding: 0.15rem 0.15rem 0.35rem;
-      border-bottom: 1px solid #2c2c2e;
-    }
-    .cal-meta .mid { color: #fff; font-weight: 650; }
-    .cal-meta .link { color: var(--blue); font-weight: 650; }
-
-    .hour-grid {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      overflow-x: auto;
-      overflow-y: hidden;
-      -webkit-overflow-scrolling: touch;
-      margin-top: 0.15rem;
-      font-size: 0.42rem;
-      color: #8e8e93;
-    }
-    .hour-row {
-      display: grid;
-      grid-template-columns: 28px 1fr;
-      height: 22px;
-      align-items: start;
-    }
-    .hour-row .label {
-      padding-top: 0;
-      font-weight: 600;
-      transform: translateY(-3px);
-    }
-    .hour-row .line {
-      border-top: 1px solid #2c2c2e;
-      height: 100%;
-      position: relative;
-    }
-    .evt-layer {
-      position: absolute;
-      left: 30px;
-      right: 2px;
-      top: 0;
-      bottom: 0;
-      pointer-events: none;
-    }
-    .cal-people {
-      display: grid;
-      grid-template-columns: 28px 1fr 1fr 1fr 1fr;
-      gap: 2px;
-      padding: 0.2rem 0 0.25rem;
-      border-bottom: 1px solid #2c2c2e;
-      align-items: center;
-    }
-    .cal-people .gutter { font-size: 0; }
-    .cal-person {
-      text-align: center;
-      min-width: 0;
-      padding: 0.14rem 0.08rem;
-      border-radius: 6px;
-      font-size: 0.44rem;
-      font-weight: 780;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .cal-person.alex { background: rgba(0,122,255,0.22); color: #64b5ff; }
-    .cal-person.jordan { background: rgba(175,82,222,0.22); color: #d28fff; }
-    .cal-person.maya { background: rgba(52,199,89,0.22); color: #6dde8f; }
-    .cal-person.leo { background: rgba(255,159,10,0.24); color: #ffc14d; }
-
-    .cal-evt {
-      position: absolute;
-      border-radius: 5px;
-      padding: 0.12rem 0.2rem 0.14rem;
-      font-size: 0.4rem;
-      font-weight: 700;
-      line-height: 1.15;
-      overflow: hidden;
-      color: #fff;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      gap: 0.02rem;
-    }
-    .cal-evt .t {
-      font-weight: 750;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      letter-spacing: -0.01em;
-    }
-    .cal-evt .loc {
-      font-weight: 550;
-      font-size: 0.32rem;
-      opacity: 0.88;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      line-height: 1.1;
-    }
-    .cal-evt.multi {
-      white-space: normal;
-    }
-    .cal-evt.green .loc,
-    .cal-evt.amber .loc { opacity: 0.8; }
-    .cal-evt.sleep .loc { opacity: 0.85; }
-    .cal-evt.blue { background: #007aff; }
-    .cal-evt.purple { background: #af52de; }
-    .cal-evt.green { background: #34c759; color: #003d14; }
-    .cal-evt.amber { background: #ff9f0a; color: #4a2c00; }
-    .cal-evt.sleep {
-      background: linear-gradient(180deg, #5e5ce6 0%, #7d7aff 100%);
-      opacity: 0.92;
-      font-weight: 650;
-      white-space: normal;
-    }
-    /* Solid shared / whole-household plans (Saturday already set) */
-    /* Whole-household: prefer per-column person colors (same label). Kept for any residual .family use. */
-    .cal-evt.family {
-      background: linear-gradient(90deg,
-        rgba(0,122,255,0.75) 0%,
-        rgba(175,82,222,0.75) 33%,
-        rgba(52,199,89,0.75) 66%,
-        rgba(255,159,10,0.75) 100%);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.18);
-      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
-      font-weight: 700;
-    }
-    /* 4 person columns inside evt-layer (left gutter already applied) */
-    .cal-evt.c1 { left: 0%; width: 24%; }
-    .cal-evt.c2 { left: 25.5%; width: 24%; }
-    .cal-evt.c3 { left: 51%; width: 24%; }
-    .cal-evt.c4 { left: 76.5%; width: 23.5%; }
-    .cal-evt.c12 { left: 0%; width: 49.5%; }
-    .cal-evt.c23 { left: 25.5%; width: 49.5%; }
-    .cal-evt.c34 { left: 51%; width: 49%; }
-    .cal-evt.c234 { left: 25.5%; width: 74.5%; }
-    .cal-evt.c1234 { left: 0%; width: 100%; }
-    .cal-evt.c13 { left: 0%; width: 24%; } /* unused helpers kept minimal */
-
-    .phone.cal .tabbar { background: #1c1c1e; }
-
-    /* Waitlist form (mailto on submit — no backend) */
-    .form-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.35rem 1.4rem;
-      margin-top: 1.25rem;
-      max-width: 28rem;
-    }
-    .form-card label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 650;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
-      margin-top: 0.85rem;
-    }
-    .form-card label:first-of-type { margin-top: 0; }
-    .form-card input,
-    .form-card select {
-      width: 100%;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      font-size: 0.95rem;
-      padding: 0.65rem 0.75rem;
-      font-family: inherit;
-    }
-    .form-card input:focus,
-    .form-card select:focus {
-      outline: none;
-      border-color: rgba(242, 110, 31, 0.55);
-    }
-    .form-card input::placeholder { color: #636366; }
-    .form-actions { margin-top: 1.15rem; }
-    .form-secondary {
-      margin-top: 0.85rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .sensor-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 1rem;
-    }
-    .sensor-item {
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--muted);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.45rem 0.8rem;
-      border-radius: 999px;
-    }
-    .sensor-item span {
-      color: var(--text);
-      font-weight: 650;
-    }
-
-    /* In-app marketing mocks (Workouts / Meals / Friends) */
-    .in-app-grid {
-      display: grid;
-      gap: 1.5rem;
-      margin-top: 1.5rem;
-      align-items: start;
-    }
-    @media (min-width: 780px) {
-      .in-app-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 1.75rem;
-      }
-      .in-app-friends {
-        grid-column: 1 / -1;
-        max-width: 380px;
-        margin-left: auto;
-        margin-right: auto;
-        width: 100%;
-      }
-    }
-    .mock.app-mock { max-width: 300px; }
-    .mock.app-mock.friends-mock { max-width: 300px; }
-    .phone.app-screen { max-width: 280px; }
-
-    .app-title {
-      font-size: 1.05rem;
-      font-weight: 780;
-      color: #fff;
-      letter-spacing: -0.02em;
-      padding: 0.1rem 0.15rem 0.15rem;
-    }
-    .app-sub {
-      font-size: 0.62rem;
-      font-weight: 650;
-      color: #fff;
-      padding: 0 0.15rem;
-    }
-    .app-hint {
-      font-size: 0.5rem;
-      color: #8e8e93;
-      padding: 0.12rem 0.15rem 0.45rem;
-    }
-
-    /* Workout in-session delivery */
-    .wo-rec-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin: 0.05rem 0.1rem 0.4rem;
-      padding: 0.22rem 0.5rem;
-      border-radius: 999px;
-      background: rgba(255,55,95,0.18);
-      border: 1px solid rgba(255,55,95,0.35);
-      font-size: 0.42rem;
-      font-weight: 700;
-      color: #ff8fa3;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-    .wo-session {
-      margin: 0 0.05rem 0.35rem;
-      text-align: center;
-    }
-    .wo-session .wo-name {
-      font-size: 0.78rem;
-      font-weight: 780;
-      letter-spacing: -0.02em;
-      color: #fff;
-      line-height: 1.15;
-      margin-bottom: 0.2rem;
-    }
-    .wo-session .wo-phase {
-      font-size: 0.5rem;
-      font-weight: 700;
-      color: #8e8e93;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .wo-session .wo-timer {
-      font-size: 1.85rem;
-      font-weight: 780;
-      letter-spacing: -0.04em;
-      color: #fff;
-      margin: 0.15rem 0 0.35rem;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
-    .wo-coach {
-      margin: 0 0.05rem 0.45rem;
-      padding: 0.45rem 0.55rem;
-      background: #1c1c1e;
-      border: 1px solid rgba(52,199,89,0.35);
-      border-radius: 12px;
-      text-align: left;
-      position: relative;
-    }
-    .wo-coach::before {
-      content: "";
-      position: absolute;
-      left: 14px;
-      top: -5px;
-      width: 9px;
-      height: 9px;
-      background: #1c1c1e;
-      border-left: 1px solid rgba(52,199,89,0.35);
-      border-top: 1px solid rgba(52,199,89,0.35);
-      transform: rotate(45deg);
-    }
-    .wo-coach-label {
-      font-size: 0.42rem;
-      font-weight: 750;
-      color: var(--green);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 0.18rem;
-    }
-    .wo-coach-text {
-      font-size: 0.52rem;
-      color: #e5e5ea;
-      line-height: 1.35;
-      font-weight: 550;
-    }
-    .wo-intervals {
-      margin: 0 0.05rem 0.4rem;
-      background: #1c1c1e;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    .wo-iv {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.28rem 0.5rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      font-size: 0.48rem;
-      color: #aeaeb2;
-    }
-    .wo-iv:last-child { border-bottom: none; }
-    .wo-iv .iv-name { font-weight: 650; color: #d1d1d6; }
-    .wo-iv .iv-time {
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: #8e8e93;
-    }
-    .wo-iv.on {
-      background: rgba(52,199,89,0.12);
-    }
-    .wo-iv.on .iv-name { color: #fff; font-weight: 750; }
-    .wo-iv.on .iv-time { color: var(--green); }
-    .wo-status {
-      text-align: center;
-      margin: 0 0.1rem 0.25rem;
-    }
-    .wo-status .badge {
-      display: inline-block;
-      font-size: 0.52rem;
-      font-weight: 750;
-      color: #003d14;
-      background: var(--green);
-      padding: 0.28rem 0.85rem;
-      border-radius: 999px;
-    }
-    .wo-caption {
-      font-size: 0.46rem;
-      color: #8e8e93;
-      text-align: center;
-      padding: 0.1rem 0.25rem 0.3rem;
-      line-height: 1.35;
-    }
-
-    /* Meals planner */
-    .meal-head-meta {
-      font-size: 0.55rem;
-      color: #8e8e93;
-      padding: 0 0.15rem 0.35rem;
-      line-height: 1.4;
-    }
-    .meal-head-meta strong { color: #fff; font-weight: 650; }
-    .meal-toggles {
-      display: flex;
-      gap: 0.3rem;
-      padding: 0 0.1rem 0.5rem;
-    }
-    .meal-tog {
-      flex: 1;
-      text-align: center;
-      font-size: 0.55rem;
-      font-weight: 700;
-      padding: 0.32rem 0.2rem;
-      border-radius: 999px;
-      background: #2c2c2e;
-      color: #8e8e93;
-    }
-    .meal-tog.on {
-      background: var(--brand);
-      color: var(--on-brand);
-    }
-    .meal-scroll {
-      flex: 1;
-      min-height: 0;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      padding-bottom: 0.15rem;
-    }
-    .meal-day {
-      font-size: 0.55rem;
-      font-weight: 780;
-      color: #fff;
-      padding: 0.35rem 0.15rem 0.25rem;
-      position: sticky;
-      top: 0;
-      background: #000;
-      z-index: 2;
-      letter-spacing: -0.01em;
-    }
-    .meal-day:first-child { padding-top: 0.1rem; }
-    .meal-day .meal-today {
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .mcard.compact {
-      padding: 0.32rem 0.45rem;
-      margin-bottom: 0.28rem;
-    }
-    .mcard.compact .mcard-name { font-size: 0.56rem; margin: 0.1rem 0 0.08rem; }
-    .mcard.compact .mcard-portions { margin-bottom: 0.12rem; }
-    .mcard.compact .mcard-tags { margin-bottom: 0.12rem; }
-    .mcard.summary {
-      padding: 0.28rem 0.45rem;
-      margin-bottom: 0.28rem;
-    }
-    .mcard.summary .mcard-name {
-      font-size: 0.52rem;
-      margin: 0.08rem 0 0;
-      color: #d1d1d6;
-      font-weight: 650;
-    }
-    .mcard {
-      background: #1c1c1e;
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 12px;
-      padding: 0.45rem 0.55rem;
-      margin: 0 0.05rem 0.35rem;
-    }
-    .mcard-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.3rem;
-    }
-    .mcard-slot {
-      font-size: 0.48rem;
-      font-weight: 700;
-      color: var(--gold);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .mcard-mins {
-      font-size: 0.46rem;
-      color: #8e8e93;
-      font-weight: 650;
-    }
-    .mcard-name {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #fff;
-      margin: 0.18rem 0 0.15rem;
-      line-height: 1.2;
-    }
-    .mcard-portions {
-      font-size: 0.46rem;
-      color: #8e8e93;
-      margin-bottom: 0.25rem;
-    }
-    .mcard-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 3px;
-      margin-bottom: 0.28rem;
-    }
-    .mcard-tags span {
-      font-size: 0.4rem;
-      font-weight: 650;
-      color: #aeaeb2;
-      background: rgba(255,255,255,0.06);
-      padding: 0.12rem 0.32rem;
-      border-radius: 999px;
-    }
-    .mcard-links {
-      display: flex;
-      gap: 0.65rem;
-      font-size: 0.48rem;
-      font-weight: 650;
-      color: var(--blue);
-    }
-    .meal-status .meal-approve {
-      margin-top: 0.3rem;
-      text-align: center;
-      font-size: 0.56rem;
-      font-weight: 700;
-      color: var(--on-brand);
-      padding: 0.36rem 0.2rem;
-      border-radius: 999px;
-      background: var(--brand);
-    }
-    .meal-targets {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.25rem;
-    }
-    .meal-targets .mcard { margin: 0 0 0.2rem; padding: 0.32rem 0.45rem; }
-    .meal-targets .mcard-name { margin: 0.05rem 0 0; font-size: 0.56rem; }
-    .meal-targets .mcard-portions { margin: 0; }
-    .meal-why { padding: 0.05rem 0.2rem 0.4rem; }
-    .meal-next { border-color: rgba(242, 110, 31, 0.45); }
-    .meal-regen {
-      text-align: center;
-      font-size: 0.48rem;
-      font-weight: 650;
-      color: #8e8e93;
-      padding: 0.25rem 0 0.15rem;
-    }
-
-
-    .mock.app-mock.meals-mock .phone {
-      aspect-ratio: auto;
-      min-height: 540px;
-      height: auto;
-    }
-    .mock.app-mock.meals-mock .phone-body {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .mock.app-mock.wo-mock .phone {
-      aspect-ratio: auto;
-      min-height: 520px;
-      height: auto;
-    }
-    /* Friends beat */
-    .fr-lead {
-      font-size: 0.48rem;
-      color: #8e8e93;
-      padding: 0 0.15rem 0.3rem;
-      line-height: 1.3;
-    }
-    .fr-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.32rem 0.3rem;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .fr-row:last-of-type { border-bottom: none; }
-    .fr-av {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.55rem;
-      font-weight: 780;
-      color: #fff;
-    }
-    .fr-av.a { background: #007aff; }
-    .fr-av.j { background: #af52de; }
-    .fr-av.m { background: #34c759; color: #003d14; }
-    .fr-av.l { background: #ff9f0a; color: #4a2c00; }
-    .fr-av.s { background: #64d2ff; color: #00344d; }
-    .fr-av.p { background: #ff375f; }
-    .fr-av.c { background: #bf5af2; }
-    .fr-sec {
-      font-size: 0.46rem;
-      font-weight: 750;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #8e8e93;
-      padding: 0.4rem 0.15rem 0.12rem;
-    }
-    .fr-sec:first-of-type { padding-top: 0.15rem; }
-    .friends-mock .phone,
-    .phone.friends-tall {
-      aspect-ratio: auto;
-      min-height: 540px;
-      height: auto;
-    }
-    .friends-mock .phone-body {
-      overflow-y: auto;
-      flex: 1;
-      min-height: 0;
-    }
-    .fr-list {
-      max-height: none;
-      overflow-y: visible;
-      flex: 1;
-      min-height: 0;
-    }
-    .fr-row .fr-meta {
-      font-size: 0.42rem;
-      color: var(--brand);
-      margin-top: 0.1rem;
-      font-weight: 600;
-    }
-    .fr-name {
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.2;
-    }
-    .fr-traits {
-      font-size: 0.48rem;
-      color: #8e8e93;
-      margin-top: 0.08rem;
-    }
-    .fr-note {
-      margin: 0.3rem 0.1rem 0.1rem;
-      padding: 0.32rem 0.45rem;
-      background: rgba(242, 110, 31, 0.12);
-      border: 1px solid rgba(242, 110, 31, 0.28);
-      border-radius: 12px;
-      font-size: 0.45rem;
-      color: #FFC49A;
-      line-height: 1.3;
-      font-weight: 550;
-    }
-    .fr-household {
-      font-size: 0.48rem;
-      color: #8e8e93;
-      padding: 0.35rem 0.25rem 0.15rem;
-      line-height: 1.35;
-      text-align: center;
-    }
-
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #F3EEE6;
-        --bg-elevated: #E8E0D4;
-        --bg-card: #FFFBF6;
-        --border: #D9CFC0;
-        --text: #1C1814;
-        --muted: #5E574E;
-        --accent: #B4450A;
-        --accent-hover: #8F3708;
-        --header-bg: rgba(243, 238, 230, 0.92);
-        color-scheme: light;
-      }
-      .btn-secondary {
-        border-color: rgba(28, 24, 20, 0.28);
-        color: var(--text);
-      }
-      .btn-secondary:hover { background: rgba(28, 24, 20, 0.06); }
-      .proof-chip {
-        border-color: rgba(28, 24, 20, 0.16);
-        background: rgba(255, 251, 246, 0.75);
-        color: var(--text);
-      }
-      .form-card input::placeholder { color: #8A8278; }
-      .mock {
-        box-shadow: 0 16px 48px rgba(28, 24, 20, 0.16);
-      }
-      .logo-mark {
-        box-shadow: 0 0 0 1px rgba(28, 24, 20, 0.12);
-      }
-    }
-  </style>
+  <meta name="twitter:site" content="@Planddotai" />
+  <meta name="twitter:title" content="Pland. Healthier, Wealthier, Happier." />
+  <meta name="twitter:description" content="Pland's mission is to make everyone healthier, wealthier, and happier. Pland is a personal agent that plans your week against physical, mental and financial health, then reads those dials again to see what moved. It is built to run the week on its own. Not a calendar, not a budget app, not a chatbot." />
+  <meta name="twitter:image" content="https://pland.ai/og-v3.png" />
+  <meta name="twitter:image:alt" content="Pland. Healthier, Wealthier, Happier. An agent for your week, steered by financial, physical and mental health." />
+  <meta name="theme-color" content="#0f1214" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f5f2" media="(prefers-color-scheme: light)" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <!-- frame-ancestors is ignored in a meta tag, so this does not stop framing. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.pland.ai; form-action 'self' mailto: https://api.pland.ai; base-uri 'self'; object-src 'none'; frame-ancestors 'none'" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://pland.ai/" />
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
-<header>
-    <div class="nav">
-      <a class="logo" href="#" aria-label="Pland home">
-        <img class="logo-mark" src="/assets/app-icon-128.png" width="27" height="27" alt="" />
-        <span>Pland</span>
-      </a>
-      <div class="nav-links">
-        <a href="#saturday">Saturday</a>
-        <a href="#health">Health</a>
-        <a href="#loops">In real life</a>
-        <a href="#in-app">In-app</a>
-        <a href="#live">What’s live</a>
-        <a href="#trust">Trust</a>
-      </div>
-      <a class="nav-cta" href="#access">Request access</a>
+  <header>
+    <div class="wrap">
+      <a class="logo" href="/">Pland</a>
     </div>
   </header>
 
-  <!-- 1. Hero + contrast + proof chips + Home-style phone mock -->
-  <section>
+  <main>
+  <section class="hero">
     <div class="wrap">
-      <div class="hero-layout">
-        <div>
-          <span class="eyebrow">Household automation · iOS beta</span>
-          <h1>Healthier, wealthier, happier.</h1>
-          <p class="lead">
-            Pland automatically plans your family’s week so you sleep better, spend smarter, and spend more time together.
-          </p>
-          <div class="contrast">
-            Not another family calendar. Not a budgeting app.
-            Pland plans sleep, money, and time together before you ask — a full calendar isn’t the goal.
-          </div>
-          <div class="btn-row" style="margin-top: 1.25rem;">
-            <a class="btn-primary" href="#access">Join the household waitlist</a>
-            <a class="btn-secondary" href="#saturday">See the Saturday problem ↓</a>
-          </div>
-          <div class="proof-chips">
-            <span class="proof-chip">iOS household beta</span>
-            <span class="proof-chip">You can dismiss anything</span>
-            <span class="proof-chip">Free while early</span>
-          </div>
-          <p class="honest-line">Built by parents · Household iOS beta · Spots limited</p>
-        </div>
-
-        <aside class="mock" aria-label="Illustrative Home product mock">
-          <div class="mock-label">Illustrative · Home</div>
-          <div class="phone" aria-hidden="true">
-            <div class="phone-status">
-              <span>9:41</span>
-              <span class="island"></span>
-              <span class="sys"><i></i></span>
-            </div>
-            <div class="phone-body">
-              <div class="home-top">
-                <div>
-                  <div class="home-brand">Pland</div>
-                  <div class="home-greet">Good morning,<br>Alex</div>
-                  <div class="home-date">Saturday, Sep 26, 2026</div>
-                </div>
-                <div class="dials" title="Physical · Mental · Financial">
-                  <div class="dial-wrap">
-                    <div class="dial mental">
-                      <div class="dial-ring"><span class="dial-num">72</span></div>
-                      <span class="dial-trend down" aria-hidden="true">▼</span>
-                    </div>
-                    <div class="dial-label">Mental</div>
-                  </div>
-                  <div class="dial-wrap">
-                    <div class="dial physical">
-                      <div class="dial-ring"><span class="dial-num">58</span></div>
-                      <span class="dial-trend down" aria-hidden="true">▼</span>
-                    </div>
-                    <div class="dial-label">Physical</div>
-                  </div>
-                  <div class="dial-wrap">
-                    <div class="dial financial">
-                      <div class="dial-ring"><span class="dial-num">91</span></div>
-                      <span class="dial-trend side" aria-hidden="true">▸</span>
-                    </div>
-                    <div class="dial-label">Financial</div>
-                  </div>
-                </div>
-              </div>
-
-              <p class="sched-hint">Day arranged · matches calendar</p>
-
-              <div class="sched">
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Soccer</div>
-                      <div class="sched-loc">Riverside Field · Alex + kids</div>
-                    </div>
-                    <div class="sched-time">10:00 AM<br>10:50 AM</div>
-                  </div>
-                  <div class="attendees"><span class="a-blue" title="Alex"></span><span class="a-green" title="Maya"></span><span class="a-amber" title="Leo"></span></div>
-                </div>
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Museum outing</div>
-                      <div class="sched-loc">City Science Museum</div>
-                    </div>
-                    <div class="sched-time">11:20 AM<br>12:50 PM</div>
-                  </div>
-                  <div class="attendees"><span class="a-blue" title="Alex"></span><span class="a-purple" title="Jordan"></span><span class="a-green" title="Maya"></span><span class="a-amber" title="Leo"></span></div>
-                </div>
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Park</div>
-                      <div class="sched-loc">Riverside Park · Alex at Neighborhood Gym</div>
-                    </div>
-                    <div class="sched-time">1:30 PM<br>3:00 PM</div>
-                  </div>
-                  <div class="attendees"><span class="a-blue" title="Alex"></span><span class="a-purple" title="Jordan"></span><span class="a-green" title="Maya"></span><span class="a-amber" title="Leo"></span></div>
-                </div>
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Board games · home</div>
-                      <div class="sched-loc">Home</div>
-                    </div>
-                    <div class="sched-time">3:30 PM<br>4:45 PM</div>
-                  </div>
-                  <div class="attendees"><span class="a-blue" title="Alex"></span><span class="a-purple" title="Jordan"></span><span class="a-green" title="Maya"></span><span class="a-amber" title="Leo"></span></div>
-                </div>
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Dinner out · family</div>
-                      <div class="sched-loc">Harbor Kitchen</div>
-                    </div>
-                    <div class="sched-time">5:30 PM<br>7:00 PM</div>
-                  </div>
-                  <div class="attendees"><span class="a-blue" title="Alex"></span><span class="a-purple" title="Jordan"></span><span class="a-green" title="Maya"></span><span class="a-amber" title="Leo"></span></div>
-                </div>
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Stories</div>
-                      <div class="sched-loc">Home · Jordan relaxing bath</div>
-                    </div>
-                    <div class="sched-time">7:20 PM<br>7:50 PM</div>
-                  </div>
-                  <div class="attendees"><span class="a-blue" title="Alex"></span><span class="a-purple" title="Jordan"></span><span class="a-green" title="Maya"></span><span class="a-amber" title="Leo"></span></div>
-                </div>
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Sleeping</div>
-                      <div class="sched-loc">Home · Maya + Leo</div>
-                    </div>
-                    <div class="sched-time">8:00 PM<br>9:00 PM</div>
-                  </div>
-                  <div class="attendees"><span class="a-green" title="Maya"></span><span class="a-amber" title="Leo"></span></div>
-                </div>
-                <div class="sched-card">
-                  <div class="sched-top">
-                    <div>
-                      <div class="sched-title">Movie night</div>
-                      <div class="sched-loc">Home · Alex + Jordan</div>
-                    </div>
-                    <div class="sched-time">8:00 PM<br>9:00 PM</div>
-                  </div>
-                  <div class="attendees"><span class="a-blue" title="Alex"></span><span class="a-purple" title="Jordan"></span></div>
-                </div>
-              </div>
-<nav class="tabbar" aria-hidden="true">
-                <div class="tab active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 3.5 10.2V21h5.5v-6.2h6V21h5.5V10.2L12 3.2z"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6.5" r="2"/><path d="M8.5 21v-5.5l-2-3.5 3.2-1.8 2.3 3.2 2.3-3.2 3.2 1.8-2 3.5V21"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M11 11v5a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3v-1"/><path d="M17 4v7"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.2 3.5-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/></svg></div>
-              </nav>
-            </div>
-          </div>
-          <p class="mock-note">Dials are the scoreboard — illustrative scores, not a live screenshot.</p>
-        </aside>
+      <p class="mission">Pland's mission is to make everyone healthier, wealthier, and happier.</p>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">A personal agent with one goal: your whole health</p>
+        <h1>Healthier, Wealthier, Happier.</h1>
+        <p class="dek">Pland plans your week against three dials: financial, physical and mental health. Your money, your health data and your calendar steer the plan, together instead of in separate apps.</p>
+        <p class="dek">It works in closed loops: measure the dials, plan the week to move them, then read them again so the next plan starts from what actually happened. It is built to run the week on its own, and it gets better at it. You can step in any time.</p>
+      </div>
+      <img class="hero-shot" src="images/app/home-okafor.webp" width="600" height="1304" alt="Pland home for a sample household: Saturday already has a plan, with the physical, mental and financial dials." />
+      <div class="hero-cta">
+        <a class="btn" id="hero-cta" href="#waitlist">Join the waitlist</a>
+        <a class="link-more" href="#money">See how it works</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. Saturday scene + Calendar-style phone mock -->
-  <section id="saturday">
+  <section class="band money" id="money" aria-labelledby="money-title">
     <div class="wrap">
-      <span class="eyebrow">The problem we automate</span>
-      <h2>Saturday morning, exhausted. No plan.</h2>
-      <p class="lead">
-        The classic failure mode: you and your partner worked hard all week. Young kids.
-        You wake up Saturday with nothing on the calendar and no energy to invent a day —
-        so you improvise. It’s fine-ish. Suboptimal. Draining.
-      </p>
+      <p class="kicker kicker-money">Start with the money</p>
+      <h2 id="money-title">No budget to keep. One number that decides what you can afford.</h2>
+      <p class="lead">The financial dial is your chance of keeping today's way of life through retirement. Pland simulates 20,000 possible markets and counts how often your money lasts as long as you do. Everything Pland suggests that costs money is checked against that number, not against a budget you have to maintain.</p>
 
-      <div class="saturday-layout">
-        <div class="scene" style="margin-top: 0;">
-          <div class="when">Without Pland · Saturday 8:12am</div>
-          <h3>Blank calendar. Decision fatigue. Ad‑hoc day.</h3>
-          <p>
-            Daycare week is over. You’re both wiped. Nobody planned Friday night because
-            you were surviving the week. Now you’re negotiating a museum vs playground vs
-            “just stay home” while the kids ask what’s for breakfast.
-          </p>
-          <p class="after">
-            <strong>With Pland:</strong> the day was already on the calendar before you woke up —
-            planned before you ask. You just approve or swap.
-            Something that fits energy, the kids, and what the household can actually afford.
-            No planning meeting. You weren’t the family project manager at 8am.
-          </p>
-        </div>
-
-        <aside class="mock cal-mock" aria-label="Illustrative Calendar product mock">
-          <div class="mock-label">Illustrative · Calendar — 4 people, side-by-side</div>
-          <div class="phone cal" aria-hidden="true">
-            <div class="phone-status">
-              <span>9:41</span>
-              <span class="island"></span>
-              <span class="sys"><i></i></span>
-            </div>
-            <div class="phone-body">
-              <div class="cal-head">
-                <div class="cal-brand">Pland</div>
-                <div class="cal-actions">
-                  <div class="cal-btn spark" title="Suggestions">✨</div>
-                  <div class="cal-icon" title="Search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
-                  </div>
-                  <div class="cal-icon" title="Camera">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8.5h3l1.2-2h7.6l1.2 2H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5z"/><circle cx="12" cy="13.5" r="3"/></svg>
-                  </div>
-                  <div class="cal-btn" title="Add">+</div>
-                </div>
-              </div>
-              <div class="cal-month">
-                <span>Sep 2026</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
-              </div>
-              <div class="date-strip">
-                <div class="date-cell"><div class="dow">FRI</div><div class="dom">25</div></div>
-                <div class="date-cell sel"><div class="dow">SAT</div><div class="dom">26</div></div>
-                <div class="date-cell"><div class="dow">SUN</div><div class="dom">27</div></div>
-                <div class="date-cell"><div class="dow">MON</div><div class="dom">28</div></div>
-                <div class="date-cell"><div class="dow">TUE</div><div class="dom">29</div></div>
-                <div class="date-cell"><div class="dow">WED</div><div class="dom">30</div></div>
-                <div class="date-cell"><div class="dow">THU</div><div class="dom">1</div></div>
-              </div>
-              <div class="cal-meta">
-                <span>H: 72° L: 58°</span>
-                <span class="mid">Saturday, Sep 26</span>
-                <span class="link">Calendars</span>
-              </div>
-
-
-              <div class="cal-people" title="Alex · Jordan · Maya · Leo">
-                <div class="gutter"></div>
-                <div class="cal-person alex">Alex</div>
-                <div class="cal-person jordan">Jordan</div>
-                <div class="cal-person maya">Maya</div>
-                <div class="cal-person leo">Leo</div>
-              </div>
-
-              <div class="hour-grid">
-                <div class="hour-row"><div class="label">10am</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">11am</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">12pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">1pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">2pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">3pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">4pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">5pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">6pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">7pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">8pm</div><div class="line"></div></div>
-                <div class="hour-row"><div class="label">9pm</div><div class="line"></div></div>
-
-                                                <div class="evt-layer">
-                  <!-- Hour rows = 22px/hour from 10am. Gaps = travel. Title + location like the real app. -->
-
-                  <!-- 10:00–10:50 Soccer -->
-                  <div class="cal-evt blue c1 multi" style="top:0px;height:20px;"><span class="t">Soccer</span><span class="loc">Riverside Field</span></div>
-                  <div class="cal-evt green c3 multi" style="top:0px;height:20px;"><span class="t">Soccer</span><span class="loc">Riverside Field</span></div>
-                  <div class="cal-evt amber c4 multi" style="top:0px;height:20px;"><span class="t">Soccer</span><span class="loc">Riverside Field</span></div>
-
-                  <!-- 11:20–12:50 Museum -->
-                  <div class="cal-evt blue c1 multi" style="top:29px;height:33px;"><span class="t">Museum</span><span class="loc">City Science Museum</span></div>
-                  <div class="cal-evt purple c2 multi" style="top:29px;height:33px;"><span class="t">Museum</span><span class="loc">City Science Museum</span></div>
-                  <div class="cal-evt green c3 multi" style="top:29px;height:33px;"><span class="t">Museum</span><span class="loc">City Science Museum</span></div>
-                  <div class="cal-evt amber c4 multi" style="top:29px;height:33px;"><span class="t">Museum</span><span class="loc">City Science Museum</span></div>
-
-                  <!-- 1:30–3:00 Workout | Park -->
-                  <div class="cal-evt blue c1 multi" style="top:77px;height:33px;"><span class="t">Workout</span><span class="loc">Neighborhood Gym</span></div>
-                  <div class="cal-evt purple c2 multi" style="top:77px;height:33px;"><span class="t">Park</span><span class="loc">Riverside Park</span></div>
-                  <div class="cal-evt green c3 multi" style="top:77px;height:33px;"><span class="t">Park</span><span class="loc">Riverside Park</span></div>
-                  <div class="cal-evt amber c4 multi" style="top:77px;height:33px;"><span class="t">Park</span><span class="loc">Riverside Park</span></div>
-
-                  <!-- 3:30–4:45 Games -->
-                  <div class="cal-evt blue c1 multi" style="top:121px;height:28px;"><span class="t">Games</span><span class="loc">Home</span></div>
-                  <div class="cal-evt purple c2 multi" style="top:121px;height:28px;"><span class="t">Games</span><span class="loc">Home</span></div>
-                  <div class="cal-evt green c3 multi" style="top:121px;height:28px;"><span class="t">Games</span><span class="loc">Home</span></div>
-                  <div class="cal-evt amber c4 multi" style="top:121px;height:28px;"><span class="t">Games</span><span class="loc">Home</span></div>
-
-                  <!-- 5:30–7:00 Dinner -->
-                  <div class="cal-evt blue c1 multi" style="top:165px;height:33px;"><span class="t">Dinner</span><span class="loc">Harbor Kitchen</span></div>
-                  <div class="cal-evt purple c2 multi" style="top:165px;height:33px;"><span class="t">Dinner</span><span class="loc">Harbor Kitchen</span></div>
-                  <div class="cal-evt green c3 multi" style="top:165px;height:33px;"><span class="t">Dinner</span><span class="loc">Harbor Kitchen</span></div>
-                  <div class="cal-evt amber c4 multi" style="top:165px;height:33px;"><span class="t">Dinner</span><span class="loc">Harbor Kitchen</span></div>
-
-                  <!-- 7:20–7:50 Stories (Alex+kids) | Bath (Jordan) · ends before bedtime -->
-                  <div class="cal-evt blue c1 multi" style="top:205px;height:14px;"><span class="t">Stories</span><span class="loc">Home</span></div>
-                  <div class="cal-evt purple c2 multi" style="top:205px;height:14px;"><span class="t">Bath</span><span class="loc">Home</span></div>
-                  <div class="cal-evt green c3 multi" style="top:205px;height:14px;"><span class="t">Stories</span><span class="loc">Home</span></div>
-                  <div class="cal-evt amber c4 multi" style="top:205px;height:14px;"><span class="t">Stories</span><span class="loc">Home</span></div>
-
-                  <!-- 8:00–9:00 Kids sleeping | Parents together at home -->
-                  <div class="cal-evt blue c1 multi" style="top:220px;height:22px;"><span class="t">Movie night</span><span class="loc">Home</span></div>
-                  <div class="cal-evt purple c2 multi" style="top:220px;height:22px;"><span class="t">Movie night</span><span class="loc">Home</span></div>
-                  <div class="cal-evt green c3 multi" style="top:220px;height:22px;"><span class="t">Sleeping</span><span class="loc">Home</span></div>
-                  <div class="cal-evt amber c4 multi" style="top:220px;height:22px;"><span class="t">Sleeping</span><span class="loc">Home</span></div>
-                </div>
-              </div>
-
-              <nav class="tabbar" aria-hidden="true">
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2 3.5 10.2V21h5.5v-6.2h6V21h5.5V10.2L12 3.2z"/></svg></div>
-                <div class="tab active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 4h10v2H7V7zm0 4h4v2H7v-2zm6 0h4v2h-4v-2zm-6 4h4v2H7v-2zm6 0h4v2h-4v-2z"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6.5" r="2"/><path d="M8.5 21v-5.5l-2-3.5 3.2-1.8 2.3 3.2 2.3-3.2 3.2 1.8-2 3.5V21"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M11 11v5a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3v-1"/><path d="M17 4v7"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.2 3.5-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/></svg></div>
-              </nav>
-            </div>
+      <div class="money-grid">
+        <figure class="money-card" aria-labelledby="sample-cap">
+          <p class="sample-tag">Illustrative sample, not a real household</p>
+          <div class="chance">
+            <span class="chance-n">92%</span>
+            <span class="chance-l">chance of keeping today's way of life</span>
           </div>
-          <p class="mock-note">Same label across columns = together. Gaps between blocks are travel time Pland bakes in — no teleporting. This Saturday is already set.</p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Healthier, wealthier, happier -->
-  <section id="health">
-    <div class="wrap">
-      <span class="eyebrow">What we’re planning for</span>
-      <h2>Healthier. Wealthier. Happier.</h2>
-      <p class="lead">Pland notices, plans, and puts it on the calendar before you ask. The dials are the scoreboard.</p>
-      <div class="grid three">
-        <div class="card">
-          <h3>Healthier</h3>
-          <p>Sleep, movement, food. Pland puts a workout on the calendar when your body’s ready and plans meals around your goals. Pland handles it.</p>
-        </div>
-        <div class="card">
-          <h3>Wealthier</h3>
-          <p>Spend smarter, stay on track. Pland plans dinner out only when it’s affordable this week. No budget to set.</p>
-        </div>
-        <div class="card">
-          <h3>Happier</h3>
-          <p>Time together, friends, family, rest. Saturday is already on the calendar before you wake up — a museum, the park, stories, a night in.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. What Pland puts into real life -->
-  <section id="loops">
-    <div class="wrap">
-      <span class="eyebrow">What shows up</span>
-      <h2>What Pland puts into real life</h2>
-      <p class="lead">Each loop fires from sensors, puts something concrete in your week, and is judged by whether a dial moved.</p>
-      <div class="grid two">
-        <div class="card">
-          <h3>Household plans</h3>
-          <p>When you’re free and it’s affordable, Pland fills open slots ahead of the day — whole-family plans, or clear splits where one parent matches the kids’ activity while the other works out or recharges. Already on the calendar. You just approve or swap.</p>
-          <span class="out">→ so a Saturday plan is on the calendar before you wake up</span>
-        </div>
-        <div class="card">
-          <h3>Workouts</h3>
-          <p>When recovery says go, Pland puts a timed in-app HIIT session in open time — voice coach talks you through every interval.</p>
-          <span class="out">→ session in an open slot when recovery says go — judged by body outcomes, not streaks</span>
-        </div>
-        <div class="card">
-          <h3>Meals</h3>
-          <p>Pland builds this week’s and next week’s menu for the adults, with a plate sized for each person. You just approve or swap to lock the menu and the shopping list.</p>
-          <span class="out">→ portions follow how your body is doing: maintain inside the healthy range, trim gently above it — never a crash diet</span>
-        </div>
-        <div class="card">
-          <h3>Trips &amp; growth</h3>
-          <p>Coming next: options that fit the calendar and what you can actually afford.</p>
-          <span class="out">→ Next: options that fit time and affordability — you approve before anything is booked</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4b. In-app mocks: Workouts / Meals / Friends -->
-  <section id="in-app">
-    <div class="wrap">
-      <span class="eyebrow">Workouts, meals, and who you see</span>
-      <h2>Ready when you are</h2>
-      <p class="lead">Workouts show up sized to today’s recovery; meals show up sized to each adult. Friends are who the plans are for — household and the people you actually want to see.</p>
-
-      <div class="in-app-grid">
-        <!-- Workout phone -->
-        <aside class="mock app-mock wo-mock" aria-label="Illustrative Workouts product mock">
-          <div class="mock-label">Illustrative · Workouts</div>
-          <div class="phone app-screen">
-            <div class="phone-status">
-              <span>9:41</span>
-              <span class="island"></span>
-              <span class="sys"><i></i></span>
-            </div>
-            <div class="phone-body">
-              <div class="app-title">Workouts</div>
-              <div class="wo-rec-pill">Today’s pick · recovery match</div>
-
-              <div class="wo-session">
-                <div class="wo-name">Foundational Intervals</div>
-                <div class="wo-phase">Warm Up</div>
-                <div class="wo-timer">03:00</div>
-              </div>
-
-              <div class="wo-coach">
-                <div class="wo-coach-label">Coach</div>
-                <div class="wo-coach-text">Easy jog — keep breathing steady. Next up: Lacrosse Sprint Combo.</div>
-              </div>
-
-              <div class="wo-intervals">
-                <div class="wo-iv on"><span class="iv-name">Warm Up</span><span class="iv-time">3:00</span></div>
-                <div class="wo-iv"><span class="iv-name">Sprint Combo</span><span class="iv-time">8:00</span></div>
-                <div class="wo-iv"><span class="iv-name">Ski Circuit</span><span class="iv-time">10:00</span></div>
-                <div class="wo-iv"><span class="iv-name">Run</span><span class="iv-time">12:00</span></div>
-                <div class="wo-iv"><span class="iv-name">Core Finisher</span><span class="iv-time">6:00</span></div>
-                <div class="wo-iv"><span class="iv-name">Cool Down</span><span class="iv-time">4:00</span></div>
-              </div>
-
-              <div class="wo-status"><span class="badge">In session</span></div>
-              <p class="wo-caption">Timed HIIT in-app · voice coach talks you through every interval</p>
-
-              <nav class="tabbar" aria-hidden="true">
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2 3.5 10.2V21h5.5v-6.2h6V21h5.5V10.2L12 3.2z"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg></div>
-                <div class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6.5" r="2"/><path d="M8.5 21v-5.5l-2-3.5 3.2-1.8 2.3 3.2 2.3-3.2 3.2 1.8-2 3.5V21"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M11 11v5a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3v-1"/><path d="M17 4v7"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.2 3.5-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/></svg></div>
-              </nav>
-            </div>
+          <div class="meter" aria-hidden="true"><span class="meter-fill"></span><span class="meter-mark"></span></div>
+          <p class="meter-note">On track this month</p>
+          <dl class="levers">
+            <div><dt>Retire at</dt><dd>62</dd></div>
+            <div><dt>Spend a month</dt><dd>$7,400</dd></div>
+            <div><dt>Save a month</dt><dd>$2,100</dd></div>
+          </dl>
+          <div class="year">
+            <p class="year-h">This year's amount, by kind</p>
+            <ul class="year-rows">
+              <li><span>Trips</span><span>$9,000</span></li>
+              <li><span>Eating out</span><span>$6,600</span></li>
+              <li><span>Outings</span><span>$2,400</span></li>
+            </ul>
           </div>
-        </aside>
+          <figcaption id="sample-cap">Sample figures for illustration only.</figcaption>
+        </figure>
 
-        <!-- Meals phone -->
-        <aside id="meals-mock" class="mock app-mock meals-mock" aria-label="Illustrative Meals product mock">
-          <div class="mock-label">Illustrative · Meals</div>
-          <div class="phone app-screen">
-            <div class="phone-status">
-              <span>9:41</span>
-              <span class="island"></span>
-              <span class="sys"><i></i></span>
-            </div>
-            <div class="phone-body">
-              <div class="app-title">Meals</div>
-              <div class="app-sub">Sat Sep 26 – Sun Sep 27 · for Alex &amp; Jordan · Alex cooks</div>
+        <div class="money-copy">
+          <ul class="ticks">
+            <li><strong>See what the chance rests on.</strong> Social Security, spending through the years and one-off costs are estimated, shown and changeable. Move retirement age, spending or saving and the chance and the chart update as you drag.</li>
+            <li><strong>Spending and saving trade off.</strong> Raise one and the other falls by the same amount, so the levers show a real choice.</li>
+            <li><strong>The planned year.</strong> Last year measured by kind, matched to the year before. Then this year's amount: the most the household can spend on what it chooses and keep the chance at 90% or better.</li>
+            <li><strong>The household ledger.</strong> Every number traces back to the payment it came from.</li>
+            <li><strong>Steady totals.</strong> Card charges that are still pending are kept out of classification, so a month's spending does not jump and drag the chance with it.</li>
+            <li><strong>Pland Bank for kids.</strong> A child asks to spend, a parent approves by text, and Pland pays.</li>
+            <li><strong>Spending insights that act on something.</strong> A payment that went up, a yearly charge about to renew, what the meal plan already saved: each from your own payments, with what it would do to the chance, and Pland acts where it can.</li>
+            <li><strong>Trips from your cards.</strong> Pland finds past trips in your charges; tap any charge for what the bank sent.</li>
+          </ul>
+          <p class="fine-print">The chance reads the accounts you link, and anything you add yourself.</p>
+        </div>
+      </div>
 
-              <div class="meal-toggles">
-                <span class="meal-tog on">This week</span>
-                <span class="meal-tog">Next week</span>
-              </div>
-
-              <div class="meal-scroll">
-                <div class="mcard meal-status">
-                  <div class="mcard-name">Draft — not approved yet</div>
-                  <div class="mcard-portions">Swap or skip anything first. Approving locks the menu and the shopping list.</div>
-                  <div class="meal-approve">Approve this week</div>
-                </div>
-
-                <div class="meal-targets">
-                  <div class="mcard"><div class="mcard-portions">Alex · per day</div><div class="mcard-name">2,250 kcal · 140 g</div></div>
-                  <div class="mcard"><div class="mcard-portions">Jordan · per day</div><div class="mcard-name">1,700 kcal · 105 g</div></div>
-                </div>
-                <div class="mcard-links meal-why">Why these portions</div>
-
-                <div class="mcard compact meal-next">
-                  <div class="mcard-top">
-                    <span class="mcard-slot">Up next · Dinner tonight</span>
-                  </div>
-                  <div class="mcard-name">Sheet-pan chicken &amp; veg</div>
-                  <div class="mcard-portions">Alex 1½ servings · Jordan 1 serving · 35 min</div>
-                  <div class="mcard-links"><span>Skip — eating out</span><span>Swap</span></div>
-                </div>
-
-                <div class="meal-day">Sunday, Sep 27</div>
-                <div class="mcard compact">
-                  <div class="mcard-portions">Planned: Alex 2,210 of 2,250 kcal · Jordan 1,680 of 1,700 kcal</div>
-                  <div class="mcard-name">Breakfast · Veggie egg scramble</div>
-                  <div class="mcard-portions">Alex 1¼ servings · Jordan 1 serving</div>
-                  <div class="mcard-name">Lunch · Turkey hummus wraps</div>
-                  <div class="mcard-portions">Alex 1½ servings · Jordan 1 serving</div>
-                  <div class="mcard-name">Dinner · Salmon grain bowls</div>
-                  <div class="mcard-portions">Alex 1½ servings · Jordan 1 serving</div>
-                </div>
-              </div>
-
-              <nav class="tabbar" aria-hidden="true">
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2 3.5 10.2V21h5.5v-6.2h6V21h5.5V10.2L12 3.2z"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6.5" r="2"/><path d="M8.5 21v-5.5l-2-3.5 3.2-1.8 2.3 3.2 2.3-3.2 3.2 1.8-2 3.5V21"/></svg></div>
-                <div class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M11 11v5a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3v-1"/><path d="M17 4v7"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.2 3.5-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/></svg></div>
-              </nav>
-            </div>
-          </div>
-        </aside>
-
-        <!-- Friends beat -->
-        <aside class="mock app-mock friends-mock in-app-friends" aria-label="Illustrative Friends product mock">
-          <div class="mock-label">Illustrative · Friends</div>
-          <div class="phone app-screen friends-tall">
-            <div class="phone-status">
-              <span>9:41</span>
-              <span class="island"></span>
-              <span class="sys"><i></i></span>
-            </div>
-            <div class="phone-body">
-              <div class="app-title">Friends</div>
-              <p class="fr-lead">Family nights and friends nights — schedule with people outside the household when you’re free and it’s affordable.</p>
-
-              <div class="fr-list">
-                <div class="fr-row">
-                  <div class="fr-av s">S</div>
-                  <div>
-                    <div class="fr-name">Sam</div>
-                    <div class="fr-traits">Fun · Foodie</div>
-                    <div class="fr-meta">Dinner · when free</div>
-                  </div>
-                </div>
-                <div class="fr-row">
-                  <div class="fr-av p">P</div>
-                  <div>
-                    <div class="fr-name">Priya</div>
-                    <div class="fr-traits">Smart · Creative</div>
-                    <div class="fr-meta">Museum Saturday · due</div>
-                  </div>
-                </div>
-                <div class="fr-row">
-                  <div class="fr-av c">C</div>
-                  <div>
-                    <div class="fr-name">Chris</div>
-                    <div class="fr-traits">Active · Easygoing</div>
-                    <div class="fr-meta">Kids playdate · open slot</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="fr-note">Friends for dinners, outings, and playdates — household stays on the family calendar.</div>
-              <p class="fr-household">Who you see · friends and family</p>
-
-              <nav class="tabbar" aria-hidden="true">
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.2 3.5 10.2V21h5.5v-6.2h6V21h5.5V10.2L12 3.2z"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6.5" r="2"/><path d="M8.5 21v-5.5l-2-3.5 3.2-1.8 2.3 3.2 2.3-3.2 3.2 1.8-2 3.5V21"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V4M11 11v5a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3v-1"/><path d="M17 4v7"/></svg></div>
-                <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19.5c1.2-3.2 3.5-4.8 6.5-4.8s5.3 1.6 6.5 4.8"/></svg></div>
-              </nav>
-            </div>
-          </div>
-        </aside>
+      <div class="tradeoff">
+        <h3>How money meets the other two dials</h3>
+        <p>A dinner out or an outing is suggested only when this month's share of the year's eating out and outings amount still has room. A trip is proposed only within what is left of the year's trips amount, after what is already booked. If the room is unknown, nothing is suggested. The mental and physical dials pick what is worth doing; the financial dial decides whether it fits.</p>
       </div>
     </div>
   </section>
 
-  <!-- 5. We read your week / not another dashboard -->
-  <section id="sensors">
+  <section class="band" id="dials" aria-labelledby="dials-title">
     <div class="wrap">
-      <span class="eyebrow">Inputs, not the product</span>
-      <h2>We read your week — not another dashboard</h2>
-      <p class="lead">
-        Calendar, body, and money steer whether, when, and what is worth doing.
-        We connect them so the system can act — details under Trust. We don’t sell you charts to babysit.
-      </p>
-    </div>
-  </section>
-
-  <!-- 6. What’s live now — and what’s next -->
-  <section id="live">
-    <div class="wrap">
-      <span class="eyebrow">Honest about the beta</span>
-      <h2>What’s live now — and what’s next</h2>
-      <div class="vs">
-        <div class="card live">
-          <div class="tag green">Live in household beta</div>
-          <p>Shared family calendar · plans you can accept or dismiss · workouts sized to recovery with a voice coach · weekly meals with per-person portions · morning body scan · mental check-ins · health dials as the scoreboard · sign in with Google or email.</p>
-        </div>
-        <div class="card next">
-          <div class="tag blue">Next</div>
-          <p>Less tapping, more arriving — outside-world options and travel arranged when they’re actually affordable.</p>
-          <p style="margin-top: 0.75rem; color: var(--text); font-size: 0.95rem;">
-            When booking arrives, nothing leaves a hold or reservation without your OK. The product is the plan that shows up.
-          </p>
-        </div>
+      <p class="kicker">The three dials</p>
+      <h2 id="dials-title">One scoreboard, not three apps</h2>
+      <p class="lead">Fitness apps, budget apps and calendars each optimize their own number. You have to live with all three at once. An agent given one of those numbers will push it at the cost of the others, so Pland's goal is all three: it weighs each plan against every dial and shows what a choice does to each.</p>
+      <div class="dial-grid">
+        <article class="dial dial-financial">
+          <h3>Financial</h3>
+          <p>The simulated chance of keeping today's way of life. It sets what you can afford.</p>
+        </article>
+        <article class="dial dial-physical">
+          <h3>Physical</h3>
+          <p>From Apple Health VO2 max and the body scan. Workouts and meals are planned to move it.</p>
+        </article>
+        <article class="dial dial-mental">
+          <h3>Mental</h3>
+          <p>From a short check-in built on standard questionnaires: GAD-7, PHQ-9 and WHO-5.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 7. Trust / connections -->
-  <section id="trust">
+  <section class="band" id="today" aria-labelledby="today-title">
     <div class="wrap">
-      <span class="eyebrow">Trust</span>
-      <h2>What we connect — and why</h2>
-      <p class="lead">
-        Calendar, Apple Health, and a money snapshot are inputs so Pland can act. They’re not the product.
-        We don’t sell your data. You can dismiss any suggestion.
-      </p>
-      <div class="grid three">
-        <div class="card">
-          <h3>Calendar</h3>
-          <p>So plans land where your household already looks — and open time is real.</p>
-        </div>
-        <div class="card">
-          <h3>Apple Health</h3>
-          <p>Sleep and activity from your iPhone. Body-scan photos never leave your phone — only the measurements are saved.</p>
-        </div>
-        <div class="card">
-          <h3>Money snapshot</h3>
-          <p>A money snapshot — savings, spending, income — so Pland only plans outings and trips when they’re affordable. No budget to set. Bank linking comes later.</p>
-        </div>
+      <p class="kicker">What works today</p>
+      <h2 id="today-title">Shipped in the beta</h2>
+      <p class="lead">Everything in this section is in the app now. Pland is in beta with a small group of testers, in the US, free while in beta.</p>
+      <div class="rolling">
+        <h3>Set up with you</h3>
+        <p>Booking, buying and asking for prices go through your own errand agent, which Pland helps you set up when you join. Purchases are paid with your own card through Stripe Link, and you confirm each amount.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- 8. Fit / not yet -->
-  <section id="fit">
-    <div class="wrap">
-      <span class="eyebrow">Fit</span>
-      <h2>Who it’s for.</h2>
-      <div class="grid two">
-        <div class="card">
-          <h3>Great fit</h3>
-          <ul>
-            <li>Two adults (or one) running a household on iOS who are tired of being the weekend project manager</li>
-            <li>Willing to connect calendar + Health (+ money when ready) and give blunt feedback</li>
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h3 class="tag-physical">Move</h3>
+          <ul class="ticks">
+            <li><strong>Sized by today's recovery.</strong> WHOOP recovery sets how hard today's session is. Without a score Pland uses last night's sleep, then your recent workouts, then a moderate default.</li>
+            <li><strong>Built for the time you have.</strong> Give a start and an end, and Pland builds the session, resting a muscle you trained today or yesterday.</li>
+            <li><strong>Run in the app.</strong> Sets climb to your working weight. Cardio intervals are set by your VO2 max. A timer runs every part, with rest and what is next on screen.</li>
+            <li><strong>The body scan.</strong> Measured on the phone, it feeds the physical dial. Only points and measurements are kept; no image leaves the phone.</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Not yet</h3>
-          <ul>
-            <li>Want shared calendar/lists (use Cozi/TimeTree)</li>
-            <li>Want a budgeting method or spending caps you set yourself (use YNAB/Monarch)</li>
-            <li>Need Android/web or silent auto-booking today</li>
+        <img class="feature-shot phone" src="images/app/workouts-bell.webp" width="600" height="1304" alt="Pland workouts screen for a sample household: a recommended strength session with a Start button." />
+      </div>
+
+      <div class="feature-row flip">
+        <div class="feature-copy">
+          <h3 class="tag-food">Eat</h3>
+          <ul class="ticks">
+            <li><strong>Meals you can talk to.</strong> Say "tacos on Tuesday" or "the kids hate mushrooms" and the week's meals follow.</li>
+            <li><strong>Photographed recipes, scaled per ingredient.</strong> Snap a recipe and each ingredient scales on its own: protein to the people eating, rice and pasta to what is left, the method word for word.</li>
+            <li><strong>Batch cooking, only after you confirm.</strong> Cook enough for another dinner only when you say so. The next dinner then uses that pot.</li>
+            <li><strong>One shopping list that follows the approved week.</strong> Change an approved week and the list is rebuilt from the plan as it stands.</li>
+            <li><strong>Every meal priced, ingredient by ingredient.</strong> Pantry staples too, for the share of the jar the meal uses.</li>
+            <li><strong>Cook it step by step.</strong> Start cooking runs the recipe with a timer on each step and the amounts for every night it makes.</li>
+          </ul>
+        </div>
+        <img class="feature-shot crop" src="images/app/crop-meal-next.webp" width="700" height="418" alt="Pland meal card for a sample household: lunch today, with servings scaled per person and a Cook button." />
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h3 class="tag-mental">Feel</h3>
+          <ul class="ticks">
+            <li><strong>A short check-in.</strong> The mental dial comes from it, so the score is something you answered, not something guessed.</li>
+            <li><strong>Meditations written from your latest check-in.</strong></li>
+          </ul>
+        </div>
+        <img class="feature-shot crop" src="images/app/crop-mental.webp" width="700" height="341" alt="Pland mental health card for a sample user: a score of 71, with anxiety named as the area with the most room to improve." />
+      </div>
+
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h3 class="tag-learn">Learn</h3>
+          <ul class="ticks">
+            <li><strong>Practice sized to each child.</strong> About 12 to 15 minutes a day at their own pace: math at the edge of what they know, a reading passage, and writing marked for them.</li>
+            <li><strong>Their school report, read from a photo.</strong> Snap the MAP report and practice picks up where it says they are.</li>
+            <li><strong>Paid for finishing.</strong> Each finished set pays into their Pland Bank, which a parent approves before anything is bought.</li>
           </ul>
         </div>
       </div>
+
+      <div class="feature-row flip">
+        <div class="feature-copy">
+          <h3 class="tag-plan">Plan</h3>
+          <ul class="ticks">
+            <li><strong>One week where it all fits.</strong> Workouts, meals and plans land in the same week, and if you share Pland with family, it never leaves an under-13 alone.</li>
+            <li><strong>A morning iMessage digest.</strong> Today's plan and tonight's dinner by text each morning, if you opt in. Reply undo to take back a session Pland placed.</li>
+            <li><strong>Text Pland from iMessage, or snap a flyer.</strong> Pland lists what it found, and you pick what goes on the calendar.</li>
+            <li><strong>Vacation proposals.</strong> You approve one before anything is booked.</li>
+          </ul>
+        </div>
+        <img class="feature-shot crop" src="images/app/crop-plan.webp" width="700" height="787" alt="Pland suggestion for a sample household: a Saturday bike ride, with the effect on the physical dial and Accept and Dismiss buttons." />
+      </div>
+
     </div>
   </section>
 
-  <!-- 9. Request access -->
-  <section id="access">
+  <section class="band" id="decides" aria-labelledby="decides-title">
     <div class="wrap">
-      <span class="eyebrow">Household beta</span>
-      <h2>Join the household waitlist</h2>
-      <p class="lead">Tell us about your household. We’ll reach out with TestFlight details as spots open.</p>
+      <p class="kicker">How it decides</p>
+      <h2 id="decides-title">You approve, it's tested, it says what it used</h2>
+      <div class="steps">
+        <article>
+          <span class="step-n">1</span>
+          <h3>It proposes. You approve, until you hand the job over.</h3>
+          <p>Nothing goes on a card without your yes until you hand that job over. Proposals show what they do to the dials.</p>
+        </article>
+        <article>
+          <span class="step-n">2</span>
+          <h3>Exact confirms</h3>
+          <p>Anything that spends money or commits time waits for your yes to that specific thing, in the app or as a reply to Pland's text about it. A yes never carries over to something else.</p>
+        </article>
+        <article>
+          <span class="step-n">3</span>
+          <h3>Evals before release</h3>
+          <p>Changes to how Pland decides run against evals built from past cases. A change that gets a known case wrong is caught before release.</p>
+        </article>
+        <article>
+          <span class="step-n">4</span>
+          <h3>Honest about what it used</h3>
+          <p>When a signal is missing, the plan says what it used instead, like sleep in place of recovery, rather than pretending to know.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 
+  <section class="band why" id="why" aria-labelledby="why-title">
+    <div class="wrap">
+      <p class="kicker">Why Pland</p>
+      <h2 id="why-title">It started on a Saturday morning with no plan.</h2>
+      <p class="lead">Almost ten years ago we were both working all week. Saturday would come, our son would be up and ready to go, and we would realise we had nothing planned.</p>
+      <p class="lead">A plan fixes that Saturday. What I wanted was to know whether our weeks were making us healthier, wealthier and happier. So Pland measures those three things and plans the week to move them, and at first you approve before it spends a dollar.</p>
+      <p class="why-more"><a href="/why/">Read why Pland plans by three dials</a></p>
+    </div>
+  </section>
+
+  <section class="band vision" id="vision" aria-labelledby="vision-title">
+    <div class="wrap">
+      <p class="kicker">Where it is heading</p>
+      <h2 id="vision-title">Over time, more runs itself as it earns your trust.</h2>
+      <p class="lead">At first you approve every plan. The direction is autonomy one job at a time: when your history shows you keep a kind of decision, Pland can offer to handle that job without asking. Each job earns it separately, and you can take it back.</p>
+      <p class="lead">The goal is a life where the week, the meals, the workouts and the money already fit together, so you get more out of every week, and each one leaves you a little healthier, wealthier and happier than the last.</p>
+    </div>
+  </section>
+
+  <section class="waitlist band" id="waitlist">
+    <div class="wrap waitlist-grid">
+      <div>
+        <h2>Join the waitlist</h2>
+        <p class="lead">Tell us a little about you. We'll write with TestFlight details. Pland is on iPhone.</p>
+        <p class="fine">Or email <a href="mailto:hello@pland.ai">hello@pland.ai</a>.</p>
+      </div>
       <div class="form-card">
-        <form id="waitlist-form" action="#" method="get" aria-label="Household waitlist">
+        <form id="waitlist-form" action="https://api.pland.ai/waitlist" method="post" novalidate>
           <label for="name">Name</label>
-          <input id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
-
-          <label for="household">Household size</label>
+          <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" />
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" />
+          <label for="household">Household</label>
           <select id="household" name="household" required>
             <option value="">Select…</option>
             <option>1 adult</option>
@@ -2117,64 +278,33 @@
             <option>2 adults + kids</option>
             <option>Other</option>
           </select>
-
-          <label for="ios">iOS household?</label>
+          <label for="ios">iPhones at home?</label>
           <select id="ios" name="ios" required>
             <option value="">Select…</option>
-            <option>Yes — we use iPhones</option>
-            <option>Mostly iOS</option>
-            <option>No / mixed</option>
+            <option value="yes-all">Yes, all iPhones</option>
+            <option value="yes-some">Some iPhones</option>
+            <option value="no">No iPhones</option>
           </select>
-
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-
           <div class="form-actions">
-            <button type="submit" class="btn-primary">Request access</button>
+            <button class="btn" id="waitlist-submit" type="submit">Join the waitlist</button>
+            <p class="fine-print">We keep these to write to you about the beta. <a href="privacy/">Privacy</a></p>
           </div>
         </form>
-        <p class="form-secondary">Or email <a href="mailto:hello@pland.ai?subject=Pland%20household%20beta">hello@pland.ai</a></p>
-      </div>
-
-      <p class="fine">Free in beta · iOS · Spots limited</p>
-      <p class="honest-line">Built by parents · Household iOS beta · Spots limited — no invented ratings.</p>
-
-      <p class="fine" style="margin-top: 1.25rem; margin-bottom: 0.4rem; font-weight: 650; color: var(--text);">What you connect</p>
-      <div class="sensor-list">
-        <div class="sensor-item"><span>Calendar</span></div>
-        <div class="sensor-item"><span>Apple Health</span></div>
-        <div class="sensor-item"><span>Money snapshot</span> when ready</div>
+        <p id="waitlist-status" class="form-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
+  </main>
 
   <footer>
-    <div class="wrap">
-      Pland automatically plans the week so you get healthier, wealthier, and happier —
-      not so your calendar looks busier.
+    <div class="wrap footer-row">
+      <span>Pland</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="https://x.com/Planddotai">X</a>
+      <a href="mailto:hello@pland.ai">hello@pland.ai</a>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var form = document.getElementById('waitlist-form');
-      if (!form) return;
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        var name = (document.getElementById('name').value || '').trim();
-        var household = document.getElementById('household').value || '';
-        var ios = document.getElementById('ios').value || '';
-        var email = (document.getElementById('email').value || '').trim();
-        var subject = encodeURIComponent('Pland household beta — access request');
-        var body = encodeURIComponent(
-          'Name: ' + name + '\n' +
-          'Household: ' + household + '\n' +
-          'iOS: ' + ios + '\n' +
-          'Email: ' + email + '\n'
-        );
-        window.location.href = 'mailto:hello@pland.ai?subject=' + subject + '&body=' + body;
-      });
-    })();
-  </script>
+  <script src="waitlist.js"></script>
 </body>
 </html>
